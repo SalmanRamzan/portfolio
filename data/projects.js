@@ -177,166 +177,621 @@ export const projects = [
     ],
   },
   {
-    slug: "ticket-booking-app",
-    name: "Ticket Booking App",
+    slug: "cv-craft",
+    name: "CV Craft",
     tagline:
-      "Event and travel ticket booking platform with interactive seat selection and secure payments.",
-    category: "Web App",
+      "Build a resume that gets you hired. Land your dream job with a polished, ATS-friendly resume in minutes.",
+    category: "Tool",
     status: "Live",
-    year: "2024",
-    role: "Full-stack Engineer",
-    accent: "#10b981",
-    liveUrl: "https://tickets.example.com",
-    githubUrl: "https://github.com/yourname/ticket-booking",
+    year: "2025",
+    role: "Creator & Engineer",
+    accent: "#f59e0b",
+    liveUrl: "https://cv-craft-one.vercel.app/",
+    githubUrl: "https://github.com/SalmanRamzan",
     overview: {
       problem:
-        "Buying tickets online is still clunky — fixed maps, surprise fees, and no sense of what you're actually picking. This platform makes seat selection feel like part of the event.",
+        "Most resumes live as fragile Word docs that break with every edit and quietly fail ATS scans. CV Craft turns a career into structured data and renders it into a clean, consistent document every single time — so candidates always put their best foot forward.",
       audience:
-        "Event organizers, cinemas, and travel operators who want a self-serve booking flow their customers actually enjoy.",
+        "Job seekers, fresh graduates, and career switchers who want a maintainable, ATS-friendly resume without paying a designer or learning a design tool.",
     },
     tech: [
       "Next.js",
       "React",
       "Tailwind CSS",
-      "Stripe",
-      "PostgreSQL",
-      "Redis",
-    ],
-    features: [
-      {
-        title: "Interactive seat map",
-        description:
-          "A canvas-rendered seat selector with real-time availability and accessibility labels.",
-      },
-      {
-        title: "Hold & reserve",
-        description:
-          "Redis-backed seat holds prevent double-booking during the 10-minute checkout window.",
-      },
-      {
-        title: "Instant payments",
-        description:
-          "Stripe Checkout with saved payment methods and automatic receipt delivery.",
-      },
-      {
-        title: "QR tickets",
-        description:
-          "Scannable QR passes generated server-side and delivered by email.",
-      },
-    ],
-    architecture: {
-      title: "Architecture at a glance",
-      description:
-        "A Next.js frontend renders the seat map while a Redis layer holds short-lived seat locks. PostgreSQL is the source of truth for inventory; Stripe handles payments and webhooks reconcile orders.",
-      points: [
-        "Redis seat holds with TTL-based expiry",
-        "Optimistic UI with server-authoritative inventory",
-        "Idempotent Stripe webhook handler",
-        "Server-generated QR tickets",
-      ],
-    },
-    challenges: [
-      {
-        title: "Race conditions on seats",
-        description:
-          "Two users grabbing the same seat at once meant building a Redis lock with graceful fallback to the Postgres constraint.",
-      },
-      {
-        title: "Smooth seat rendering",
-        description:
-          "Thousands of seats needed to render at 60fps, so the map moved to a canvas with a virtualized hit-test layer.",
-      },
-      {
-        title: "Payment reconciliation",
-        description:
-          "Network failures mid-checkout required an idempotent webhook design so orders never duplicated or stalled.",
-      },
-    ],
-    screenshots: [
-      { title: "Seat selection", description: "Interactive map with live availability." },
-      { title: "Checkout", description: "Stripe-powered, fee-transparent checkout." },
-      { title: "My tickets", description: "QR passes ready for the door." },
-    ],
-  },
-  {
-    slug: "cv-craft",
-    name: "CV Craft",
-    tagline:
-      "A resume builder that turns structured data into pixel-perfect, export-ready PDFs.",
-    category: "Tool",
-    status: "Live",
-    year: "2024",
-    role: "Creator & Engineer",
-    accent: "#f59e0b",
-    liveUrl: "https://cvcraft.example.com",
-    githubUrl: "https://github.com/yourname/cv-craft",
-    overview: {
-      problem:
-        "Resumes live in fragile Word docs that break on every edit. CV Craft stores your career as data and renders it into a clean, consistent document every time.",
-      audience:
-        "Job seekers and career coaches who want a maintainable resume that always looks professional.",
-    },
-    tech: [
-      "Next.js",
-      "Supabase",
+      "shadcn/ui",
       "Zod",
-      "Cloudflare R2",
-      "Tailwind CSS",
+      "Zustand",
+      "HTML2PDF / jsPDF",
+      "Vercel",
     ],
     features: [
       {
-        title: "JSONB resume schema",
+        title: "Structured resume builder",
         description:
-          "Every resume is validated with Zod and stored as structured JSONB, so templates are swappable.",
+          "Fill in personal info, experience, education, skills, and projects through a guided, step-by-step editor — no formatting guesswork.",
+      },
+      {
+        title: "Multiple ATS-friendly templates",
+        description:
+          "Pick a template that matches your industry and seniority; all templates share the same underlying schema so switching is instant.",
       },
       {
         title: "Live preview",
         description:
-          "Edits reflect instantly in a print-accurate preview powered by shared schema types.",
+          "See your resume update in real time as you type, with a print-accurate preview powered by shared schema types.",
       },
       {
-        title: "PDF export",
+        title: "One-click PDF download",
         description:
-          "Server-side rendering produces a pixel-perfect PDF with embedded fonts and assets from R2.",
+          "Export to a clean, ATS-readable PDF with embedded fonts — ready to send to recruiters and upload to job portals.",
       },
       {
-        title: "Template library",
+        title: "100% free, no signup",
         description:
-          "Multiple ATS-friendly templates share one data model — switch without re-entering anything.",
+          "No account required, no paywall, no watermark. Build, preview, and download as many resumes as you need.",
       },
     ],
     architecture: {
       title: "Architecture at a glance",
       description:
-        "A Zod-validated JSONB schema is the single source of truth. The editor and the PDF renderer both consume the same shape, so what you see is exactly what gets exported. Assets live in Cloudflare R2.",
+        "CV Craft is a single-page Next.js app where a Zod-validated schema is the source of truth for every resume. The editor, preview, and PDF exporter all consume the same shape so what you see is exactly what you ship. State is managed locally with Zustand so the experience stays instant and offline-friendly.",
       points: [
-        "Zod schema shared between client editor and server export",
-        "JSONB storage enabling schema evolution without migrations",
-        "Server-side PDF rendering for consistent output",
-        "R2-hosted fonts and template assets",
+        "Zod schema shared between editor, preview, and exporter",
+        "Zustand-powered local state for instant edits",
+        "Template system driven from a single data model",
+        "Client-side PDF generation for fast, free downloads",
+        "Zero backend — fully static, deployable to any edge host",
       ],
     },
     challenges: [
       {
-        title: "Preview fidelity",
+        title: "ATS readability vs. visual design",
         description:
-          "Matching the on-screen preview to the exported PDF pixel-for-pixel meant unifying the render path between browser and server.",
+          "Designing templates that look modern while still parsing cleanly by ATS systems meant disciplined use of semantic HTML and standard fonts.",
       },
       {
-        title: "Schema evolution",
+        title: "Print-accurate preview",
         description:
-          "Storing resumes as JSONB let templates change without migrating every existing document.",
+          "Matching the on-screen preview to the exported PDF pixel-for-pixel required unifying typography, spacing, and pagination rules across both render paths.",
       },
       {
-        title: "Export performance",
+        title: "Zero-friction experience",
         description:
-          "Generating PDFs on demand at scale required caching rendered documents keyed by content hash.",
+          "Keeping it truly free with no signup meant designing the entire flow — autosave, persistence, and download — to work without an account.",
       },
     ],
     screenshots: [
-      { title: "Editor", description: "Structured, schema-validated editing." },
-      { title: "Live preview", description: "Print-accurate in real time." },
-      { title: "Exported PDF", description: "ATS-friendly, pixel-perfect output." },
+      {
+        title: "Guided editor",
+        description: "Step-by-step form that turns your story into structured data.",
+      },
+      {
+        title: "Live preview",
+        description: "Watch your resume take shape as you type.",
+      },
+      {
+        title: "Template gallery",
+        description: "ATS-friendly templates for every career stage.",
+      },
+      {
+        title: "One-click PDF export",
+        description: "Download a polished, recruiter-ready PDF in seconds.",
+      },
+    ],
+  },
+  {
+    slug: "ticket-karu",
+    name: "Ticket Karu",
+    tagline:
+      "One app for every journey. Book movies, events, buses, trains and hotels across Pakistan — and chain them together.",
+    category: "Web App",
+    status: "Live",
+    year: "2025",
+    role: "Full-stack Engineer",
+    accent: "#ef4444",
+    liveUrl: "https://ticket-karu.vercel.app/",
+    githubUrl: "https://github.com/SalmanRamzan",
+    overview: {
+      problem:
+        "Booking a movie ticket, a bus seat, and a hotel room in Pakistan means jumping between three or four apps, each with its own account, payment method, and UX. Ticket Karu unifies the whole journey into one flow.",
+      audience:
+        "Everyday Pakistani travellers and event-goers who want to plan and book an entire outing — from transport to show to stay — in a single place.",
+    },
+    tech: [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "shadcn/ui",
+      "Framer Motion",
+      "Zustand",
+      "Mock API / REST",
+      "Vercel",
+    ],
+    features: [
+      {
+        title: "Movies, events & travel in one place",
+        description:
+          "Browse now-showing movies, upcoming events, bus routes, train rides, and hotels — all from a single home feed.",
+      },
+      {
+        title: "Interactive seat selection",
+        description:
+          "Pick your seats visually with a live availability map for cinemas, buses, and trains.",
+      },
+      {
+        title: "Journey chaining",
+        description:
+          "Book a bus, then a hotel at the destination, then a movie for the evening — Ticket Karu stitches them into a single itinerary.",
+      },
+      {
+        title: "Local-first payments",
+        description:
+          "Designed around Pakistani payment flows — including local card rails and wallet-friendly checkout.",
+      },
+      {
+        title: "Mobile-first UI",
+        description:
+          "Built phone-first with fluid animations, quick filters, and a layout that feels native on small screens.",
+      },
+    ],
+    architecture: {
+      title: "Architecture at a glance",
+      description:
+        "Ticket Karu is a Next.js App Router app with a modular catalog layer for each vertical (movies, events, transport, hotels). Client state lives in Zustand stores keyed by journey, and a shared itinerary service stitches bookings from multiple verticals into one cohesive plan.",
+      points: [
+        "Vertical-based catalog modules sharing a common booking schema",
+        "Zustand stores scoped per journey for fast, predictable updates",
+        "Shared itinerary service to chain bookings across categories",
+        "Mobile-first responsive layout with Framer Motion micro-interactions",
+        "Mock REST API today, swappable for live regional providers",
+      ],
+    },
+    challenges: [
+      {
+        title: "Unifying five verticals",
+        description:
+          "Each vertical (movies, events, buses, trains, hotels) has its own data shape and UX conventions — designing a shared schema and flow without losing category-specific feel was a balancing act.",
+      },
+      {
+        title: "Journey chaining UX",
+        description:
+          "Letting users compose a multi-leg journey without overwhelming them required a clear visual model — one itinerary card, with each step editable on its own.",
+      },
+      {
+        title: "Local payment reality",
+        description:
+          "Aligning the payment flow with how Pakistanis actually pay — mix of cards, wallets, and bank transfers — drove the entire checkout design.",
+      },
+    ],
+    screenshots: [
+      {
+        title: "Home feed",
+        description: "Every vertical — movies, events, travel, stays — in one scroll.",
+      },
+      {
+        title: "Movie & event details",
+        description: "Showtimes, venues, and tickets in a clean detail view.",
+      },
+      {
+        title: "Bus & train booking",
+        description: "Route search with seat selection and fare breakdown.",
+      },
+      {
+        title: "Hotel stays",
+        description: "Curated hotel listings with photos, amenities, and pricing.",
+      },
+      {
+        title: "Journey itinerary",
+        description: "Chain bookings into a single plan for the whole trip.",
+      },
+    ],
+  },
+  {
+    slug: "gree-souq",
+    name: "Gree Souq",
+    tagline:
+      "Bring nature's touch to your home. Discover premium indoor plants, pots, and gardening essentials — carefully curated.",
+    category: "E-commerce",
+    status: "Live",
+    year: "2025",
+    role: "Frontend Engineer",
+    accent: "#10b981",
+    liveUrl: "https://greensouq-cyan.vercel.app/",
+    githubUrl: "https://github.com/SalmanRamzan",
+    overview: {
+      problem:
+        "Buying plants online usually means inconsistent care info, ugly product photos, and no sense of how a plant will look in your space. Gree Souq treats greenery like the design object it is.",
+      audience:
+        "Plant lovers, urban gardeners, and home decor enthusiasts who want a curated, trustworthy marketplace for indoor plants and pots.",
+    },
+    tech: [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "shadcn/ui",
+      "Framer Motion",
+      "Lucide Icons",
+      "Vercel",
+    ],
+    features: [
+      {
+        title: "Curated plant catalog",
+        description:
+          "Hand-picked indoor plants, succulents, and air-purifying varieties — each with care guides and styling tips.",
+      },
+      {
+        title: "Pots & planters",
+        description:
+          "Matching pots, planters, and self-watering options to complement every plant and every interior.",
+      },
+      {
+        title: "Gardening essentials",
+        description:
+          "Soil mixes, fertilizers, pruning tools, and accessories grouped to make starting (or upgrading) a garden effortless.",
+      },
+      {
+        title: "Care-first product pages",
+        description:
+          "Every product page includes light, water, and humidity needs so customers buy with confidence.",
+      },
+      {
+        title: "Modern storefront UI",
+        description:
+          "Lush imagery, generous whitespace, and smooth animations make browsing feel like a calm garden walk.",
+      },
+    ],
+    architecture: {
+      title: "Architecture at a glance",
+      description:
+        "Gree Souq is a Next.js storefront with a category-driven catalog (plants, pots, essentials) rendered through reusable product card and detail components. Framer Motion powers the gentle entrance animations that give the brand its calm, premium feel.",
+      points: [
+        "Category-driven catalog with reusable ProductCard and ProductDetail",
+        "Care metadata embedded in the product schema",
+        "Static-first Next.js app deployable to any edge host",
+        "Framer Motion for soft, organic page transitions",
+        "Tailwind design tokens tuned to a green, earthy palette",
+      ],
+    },
+    challenges: [
+      {
+        title: "Selling a sensory product online",
+        description:
+          "Plants are tactile and visual — building product cards that communicate care, size, and vibe through imagery and microcopy alone took careful design.",
+      },
+      {
+        title: "Calm, premium feel",
+        description:
+          "Avoiding the cluttered, busy feel of typical e-commerce while still surfacing 30+ SKUs meant disciplined typography and a strict grid.",
+      },
+      {
+        title: "Care information at scale",
+        description:
+          "Embedding care info into every product without bloating the page required a structured schema and a collapsible detail pattern.",
+      },
+    ],
+    screenshots: [
+      {
+        title: "Homepage",
+        description: "Lush hero with curated plant collections.",
+      },
+      {
+        title: "Plants catalog",
+        description: "Indoor plants with care badges and pricing.",
+      },
+      {
+        title: "Pots & planters",
+        description: "Matching pots for every aesthetic.",
+      },
+      {
+        title: "Product detail",
+        description: "Care guide, sizes, and styling tips on every page.",
+      },
+    ],
+  },
+  {
+    slug: "glowing-cosmetics",
+    name: "Glowing Cosmetics",
+    tagline:
+      "Elevate your fashion. Discover premium clothing that blends timeless elegance with modern comfort.",
+    category: "E-commerce",
+    status: "Live",
+    year: "2025",
+    role: "Frontend Engineer",
+    accent: "#ec4899",
+    liveUrl: "https://glowing-evny.vercel.app/",
+    githubUrl: "https://github.com/SalmanRamzan",
+    overview: {
+      problem:
+        "Fast fashion is loud, luxury fashion is unreachable — there's a missing middle for everyday wear that feels premium without the premium price tag. Glowing Cosmetics fills that gap.",
+      audience:
+        "Style-conscious shoppers who want elegant, well-made clothing that works for both office and evening — without paying boutique markups.",
+    },
+    tech: [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "shadcn/ui",
+      "Framer Motion",
+      "Lucide Icons",
+      "Vercel",
+    ],
+    features: [
+      {
+        title: "Curated clothing line",
+        description:
+          "A tight, taste-led selection of dresses, tops, and accessories — every piece passes a fit and fabric review.",
+      },
+      {
+        title: "Editorial product pages",
+        description:
+          "Magazine-style product photography paired with fabric, fit, and styling notes on every PDP.",
+      },
+      {
+        title: "Lookbook collections",
+        description:
+          "Shoppable lookbooks group pieces into complete outfits so customers can buy a vibe, not just a SKU.",
+      },
+      {
+        title: "Size & fit guidance",
+        description:
+          "Clear size charts, model stats, and fit notes on every product reduce returns and build trust.",
+      },
+      {
+        title: "Premium storefront UX",
+        description:
+          "Slow, confident animations and editorial typography make the brand feel like the product feels: refined.",
+      },
+    ],
+    architecture: {
+      title: "Architecture at a glance",
+      description:
+        "Glowing Cosmetics is a Next.js storefront that treats each collection as a first-class entity. Lookbook pages compose multiple product cards into a single editorial layout, while a shared product detail template keeps PDPs consistent across categories.",
+      points: [
+        "Lookbook-driven catalog with reusable product and collection templates",
+        "Shared PDP schema with embedded fit and fabric metadata",
+        "Static-first Next.js app, edge-deployable",
+        "Framer Motion for editorial-grade scroll and entrance animations",
+        "Design tokens tuned to a warm, fashion-forward palette",
+      ],
+    },
+    challenges: [
+      {
+        title: "Editorial feel without the bloat",
+        description:
+          "Magazine-style layouts are tempting to over-design — keeping pages fast meant disciplined use of imagery sizes and animation budgets.",
+      },
+      {
+        title: "Selling outfits, not SKUs",
+        description:
+          "Shifting the mental model from 'one product' to 'a complete look' required lookbook pages and product bundling that still let customers buy individual pieces.",
+      },
+      {
+        title: "Trust at a new brand",
+        description:
+          "Convincing first-time shoppers required aggressive use of fit info, model stats, and clear returns policy surfaced throughout the funnel.",
+      },
+    ],
+    screenshots: [
+      {
+        title: "Homepage",
+        description: "Editorial hero with seasonal collection highlights.",
+      },
+      {
+        title: "Shop the collection",
+        description: "Tightly curated clothing grid.",
+      },
+      {
+        title: "Lookbook",
+        description: "Shoppable outfits styled end-to-end.",
+      },
+      {
+        title: "Product detail",
+        description: "Fabric, fit, and styling notes on every PDP.",
+      },
+    ],
+  },
+  {
+    slug: "flixnet",
+    name: "Flixnet",
+    tagline:
+      "A Netflix-inspired streaming UI built on top of the TMDB API — browse, search, and queue what to watch next.",
+    category: "Clone",
+    status: "Live",
+    year: "2024",
+    role: "Frontend Engineer",
+    accent: "#dc2626",
+    liveUrl: "https://flixnet-jade.vercel.app/",
+    githubUrl: "https://github.com/SalmanRamzan",
+    overview: {
+      problem:
+        "Streaming catalogs are massive and hard to navigate. Flixnet rebuilds the Netflix-style browse experience on top of TMDB's rich metadata so discovering what to watch feels fast and fun.",
+      audience:
+        "Movie and TV fans who want a clean, modern streaming UI to browse trending, top-rated, and genre-specific titles.",
+    },
+    tech: [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "TMDB API",
+      "Framer Motion",
+      "Lucide Icons",
+      "Vercel",
+    ],
+    features: [
+      {
+        title: "TMDB-powered catalog",
+        description:
+          "Live data from The Movie Database — trending, popular, top-rated, and now-playing across movies and TV.",
+      },
+      {
+        title: "Genre rows",
+        description:
+          "Horizontal rails per genre with smooth horizontal scroll and snap behaviour, just like the apps users already love.",
+      },
+      {
+        title: "Detail pages with trailers",
+        description:
+          "Click any title for synopsis, cast, ratings, and an embedded trailer — everything you need to decide what to watch.",
+      },
+      {
+        title: "Search",
+        description:
+          "Fast, debounced search across movies and TV with poster thumbnails and direct links to detail pages.",
+      },
+      {
+        title: "Responsive hero banner",
+        description:
+          "A full-bleed hero rotates featured titles with autoplay-friendly transitions and clear play / more info CTAs.",
+      },
+    ],
+    architecture: {
+      title: "Architecture at a glance",
+      description:
+        "Flixnet is a Next.js App Router app that talks directly to the TMDB API from server components, hydrating genre rows and detail pages with rich metadata. The client adds horizontal scroll, search debouncing, and Framer Motion transitions on top.",
+      points: [
+        "Server components fetch TMDB data, client handles interactivity",
+        "Reusable Row, HeroBanner, and DetailCard primitives",
+        "Debounced search with cancelable fetch for snappy typing",
+        "TMDB image configuration centralized for consistent poster sizing",
+        "Fully responsive across phone, tablet, and TV-sized viewports",
+      ],
+    },
+    challenges: [
+      {
+        title: "Image performance at scale",
+        description:
+          "TMDB posters vary wildly in size and quality — centralizing the image config and using Next's image optimization kept pages fast.",
+      },
+      {
+        title: "Smooth horizontal rails",
+        description:
+          "Snappy horizontal scroll with proper keyboard and touch support took iteration on scroll-snap and arrow controls.",
+      },
+      {
+        title: "Rate limits",
+        description:
+          "TMDB's free tier has rate limits — caching server fetches and batching genre lookups kept the app well under quota.",
+      },
+    ],
+    screenshots: [
+      {
+        title: "Home",
+        description: "Hero banner + trending, top-rated, and genre rails.",
+      },
+      {
+        title: "Browse by genre",
+        description: "Dedicated rows for Action, Comedy, Drama, and more.",
+      },
+      {
+        title: "Detail page",
+        description: "Synopsis, cast, ratings, and embedded trailer.",
+      },
+      {
+        title: "Search",
+        description: "Debounced search across movies and TV.",
+      },
+    ],
+  },
+  {
+    slug: "one-uix",
+    name: "One UIX",
+    tagline:
+      "A React component library — copy-paste UI primitives and patterns that ship fast and look polished out of the box.",
+    category: "Library",
+    status: "Live",
+    year: "2025",
+    role: "Author & Maintainer",
+    accent: "#8b5cf6",
+    liveUrl: "https://one-uix.vercel.app/",
+    githubUrl: "https://github.com/SalmanRamzan",
+    overview: {
+      problem:
+        "Most component libraries force you into a design system, a build step, or a runtime. One UIX gives you the visual polish of a design system with the simplicity of copy-paste — drop the component in, tweak the props, ship.",
+      audience:
+        "Frontend developers and small teams who want polished UI without committing to a heavy dependency or a new build pipeline.",
+    },
+    tech: [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "Framer Motion",
+      "Lucide Icons",
+      "shadcn-style primitives",
+      "Vercel",
+    ],
+    features: [
+      {
+        title: "Copy-paste components",
+        description:
+          "Every component ships as plain JSX + Tailwind — no runtime, no peer-dependency hell, no version lock-in.",
+      },
+      {
+        title: "Polished by default",
+        description:
+          "Buttons, cards, inputs, badges, animated sections, and more — themed and motion-tuned out of the box.",
+      },
+      {
+        title: "Live preview & code view",
+        description:
+          "Every component page shows a live preview alongside the source so you can copy with confidence.",
+      },
+      {
+        title: "Accessible primitives",
+        description:
+          "Keyboard, focus, and ARIA semantics baked in so you get good UX without thinking about it.",
+      },
+      {
+        title: "Composable patterns",
+        description:
+          "Sections and patterns (heroes, feature grids, CTAs) show how to combine primitives into real UI.",
+      },
+    ],
+    architecture: {
+      title: "Architecture at a glance",
+      description:
+        "One UIX is a Next.js documentation site where each route is a component or pattern page. The 'library' itself is just source files users copy from the docs — there is no package to install, no runtime to ship.",
+      points: [
+        "Docs-driven: every component is a Next.js route with preview + source",
+        "Tailwind-based design tokens shared across all components",
+        "Framer Motion variants reused for entrance and interaction animations",
+        "shadcn-style primitives extended with project-specific polish",
+        "Zero-install distribution — pure copy-paste consumption",
+      ],
+    },
+    challenges: [
+      {
+        title: "Distribution without a package",
+        description:
+          "Deciding to ship as a docs site (copy-paste) instead of an npm package traded install convenience for total flexibility — and the docs had to be excellent to make up for it.",
+      },
+      {
+        title: "Consistent motion language",
+        description:
+          "Keeping entrance, hover, and interaction animations feeling like one product meant building a small set of Framer Motion variants and reusing them everywhere.",
+      },
+      {
+        title: "Accessibility as a feature",
+        description:
+          "Baking keyboard, focus, and ARIA semantics into every primitive by default meant treating a11y as a non-negotiable design constraint, not a checklist.",
+      },
+    ],
+    screenshots: [
+      {
+        title: "Home",
+        description: "Hero introducing the library and its philosophy.",
+      },
+      {
+        title: "Component docs",
+        description: "Live preview alongside copy-ready source.",
+      },
+      {
+        title: "Patterns",
+        description: "Composable sections and full UI patterns.",
+      },
+      {
+        title: "Foundations",
+        description: "Colors, typography, and motion tokens.",
+      },
     ],
   },
 ];
