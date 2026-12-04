@@ -59,7 +59,7 @@ export default function Hero({
               <>
                 Hi, I&apos;m <span className="text-foreground">{name}</span>.
                 <span className="mt-3 block text-balance text-brand">
-                  {tagline ?? "I build products for the web."}
+                  {tagline ?? profile.heroTagline}
                 </span>
               </>
             ) : (
@@ -72,7 +72,7 @@ export default function Hero({
               variants={item}
               className="max-w-xl text-body-lg leading-relaxed tracking-normal text-muted-foreground"
             >
-              I&apos;m building Koder, Nexis, and Nexoas, with a focus on clear architecture and practical workflows.
+              {profile.heroSummary}
             </motion.p>
           )}
 

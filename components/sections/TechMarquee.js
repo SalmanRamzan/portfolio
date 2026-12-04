@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { techLogos } from "../ui/tech-logos";
 
 /**
@@ -20,14 +21,14 @@ export default function TechMarquee() {
             className="flex shrink-0 items-center gap-3 rounded-2xl border border-border bg-background px-4 py-3 shadow-card"
             title={tech.name}
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
             {tech.logo ? (
-              <img
+              <Image
                 src={tech.logo}
                 alt={`${tech.name} logo`}
                 width={28}
                 height={28}
                 loading="lazy"
+                unoptimized
                 className={`h-7 w-7 ${tech.darkInvert ? "dark:invert" : ""}`}
               />
             ) : (

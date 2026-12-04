@@ -5,6 +5,9 @@ export const profile = {
   displayName: "Salman Ramzan",
   firstName: "Salman",
   role: "SaaS Founder & Full-stack Engineer",
+  heroTagline: "Full-stack engineer & SaaS founder.",
+  heroSummary:
+    "I build full-stack products with Next.js, TypeScript, PostgreSQL, and Supabase—from secure data models and APIs to responsive interfaces and deployment. My work on Koder, Nexis, and Nexoas brings together multi-tenant SaaS architecture and agentic AI workflows.",
   location: "Pakistan",
   email: "salman.ramzan23@gmail.com",
   whatsapp: "+923156029913",
