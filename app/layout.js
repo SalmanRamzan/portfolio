@@ -15,15 +15,24 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
+  metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} — ${site.description.split("—")[1]?.trim() ?? "Portfolio"}`,
+    default: "Salman Ramzan | Full-Stack Engineer",
     template: `%s · ${site.name}`,
   },
   description: site.description,
   openGraph: {
-    title: site.name,
+    title: "Salman Ramzan | Full-Stack Engineer",
     description: site.description,
     type: "website",
+    url: site.url,
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Salman Ramzan portfolio" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Salman Ramzan | Full-Stack Engineer",
+    description: site.description,
+    images: ["/opengraph-image"],
   },
 };
 

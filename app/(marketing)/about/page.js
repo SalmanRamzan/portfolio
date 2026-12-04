@@ -12,6 +12,14 @@ import { profile, skillCategories, beyondCode } from "../../../data/profile";
 export const metadata = {
   title: "About",
   description: profile.shortBio,
+  alternates: { canonical: "/about" },
+  openGraph: {
+    type: "website",
+    title: "About Salman Ramzan",
+    description: profile.shortBio,
+    url: "/about",
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Salman Ramzan portfolio" }],
+  },
 };
 
 export default function AboutPage() {

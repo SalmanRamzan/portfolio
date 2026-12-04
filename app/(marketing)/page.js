@@ -13,6 +13,10 @@ import { projects } from "../../data/projects";
 import { profile, timeline } from "../../data/profile";
 import { techStack } from "../../data/site";
 
+export const metadata = {
+  alternates: { canonical: "/" },
+};
+
 export default function HomePage() {
   return (
     <>

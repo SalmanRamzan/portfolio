@@ -4,7 +4,7 @@ import { profile } from "./profile";
 
 export const site = {
   name: profile.name,
-  domain: "ayankhan.dev",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://portfolio-eta-wine-95.vercel.app",
   description:
     "Portfolio of Engineer Salman Ramzan — full-stack engineer building agentic developer tools, headless CMS products, and SaaS platforms.",
   nav: [

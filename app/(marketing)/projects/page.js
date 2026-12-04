@@ -6,6 +6,14 @@ export const metadata = {
   title: "Projects",
   description:
     "Explore the products and experiments built by Engineer Salman Ramzan.",
+  alternates: { canonical: "/projects" },
+  openGraph: {
+    type: "website",
+    title: "Projects by Salman Ramzan",
+    description: "Developer tools, SaaS products, and web apps built by Salman Ramzan.",
+    url: "/projects",
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Salman Ramzan portfolio" }],
+  },
 };
 
 export default function ProjectsPage() {

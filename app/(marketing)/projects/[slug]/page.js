@@ -24,6 +24,18 @@ export async function generateMetadata({ params }) {
     title: project.name,
     description: project.tagline,
     icons: project.favicon ? { icon: project.favicon } : undefined,
+    alternates: { canonical: `/projects/${slug}` },
+    openGraph: {
+      type: "article",
+      title: `${project.name} | Salman Ramzan`,
+      description: project.tagline,
+      url: `/projects/${slug}`,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${project.name} | Salman Ramzan`,
+      description: project.tagline,
+    },
   };
 }
 

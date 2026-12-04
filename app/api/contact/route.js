@@ -28,14 +28,14 @@ export async function POST(request) {
   const toEmail = process.env.CONTACT_TO_EMAIL || profile.email;
   const fromEmail = process.env.CONTACT_FROM_EMAIL || "Portfolio <onboarding@resend.dev>";
 
-  // If no Resend key is configured, accept the submission (dev/demo mode)
-  // so the UI flow works without secrets. Swap in Formspree here if preferred.
   if (!apiKey) {
-    return NextResponse.json({
-      success: true,
-      message:
-        "Thanks! Your message was received (email delivery is disabled in demo mode).",
-    });
+    return NextResponse.json(
+      {
+        success: false,
+        message: `Email delivery is unavailable. Please contact me directly at ${profile.email}.`,
+      },
+      { status: 503 }
+    );
   }
 
   try {
