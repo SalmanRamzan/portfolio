@@ -10,15 +10,29 @@ export const profile = {
   linkedin: "https://linkedin.com/in/yourname",
   available: true,
   availabilityNote:
-    "Currently building Nexoas and taking on a small number of advisory and freelance engagements.",
+    "Currently building Koder, Nexis, and Nexoas while taking on a small number of advisory and freelance engagements.",
   shortBio:
-    "I'm a full-stack developer who builds complete products, not just features. My focus is architecture that survives growth — multi-tenant systems, clean data boundaries, and patterns that stay consistent whether I'm shipping alone or handing off to another developer. Currently building Nexoas, a multi-tenant SaaS e-commerce platform, and CV Craft, a resume builder — both from schema to shipped UI.",
-  bio: "I graduated in Computer Science from FAST-NUCES Lahore (2010–2014), and since then I've been almost entirely self-directed in how I build software — picking a stack, sticking with it long enough to actually master it, and going deep rather than wide.\n\nMy approach to building apps starts with the data model, not the UI. Before I write a single component, I want the schema right — proper relationships, RLS policies, and boundaries that won't need to be re-architected six months in. I've written full multi-tenant schemas from scratch (Nexoas has 38 migrations covering everything from theming to trial dunning) because I'd rather spend the extra week upfront than fight the database later.\n\nI'm strict about architecture patterns even when I'm the only developer on a project. I enforce a repository pattern — all database calls live in one layer, components never touch the database directly, hooks mediate between the two. It feels like overhead on day one and pays for itself by month three, especially when I come back to a codebase after weeks away or hand pieces of it off.\n\nI care about consistency more than cleverness. I'd rather have one correct pattern used everywhere than five clever one-offs. That's true for component design (black-box components — props and callbacks only, no reaching into internals), for theming (CSS custom properties driven by data, not hardcoded Tailwind classes), and for how I write documentation that AI coding tools and future-me can both follow.\n\nI build end-to-end: schema, backend logic, admin interfaces, customer-facing storefronts, billing integration, deployment. I've evaluated and integrated payment infrastructure for the Pakistani market (JazzCash, EasyPaisa, Raast QR, payment aggregators), picked billing providers based on real payout constraints (Paddle over Lemon Squeezy), and made deliberate scope cuts to ship faster without cutting corners that matter.\n\nRight now I'm building two products in parallel — Nexoas, a multi-tenant e-commerce SaaS for Pakistani SMB merchants, and CV Craft, a resume builder — both using the same disciplined stack: Next.js App Router, Supabase, Tailwind, Zustand, and Zod.",
+    "I'm a full-stack developer building Koder, an agentic app builder, Nexis, a headless CMS on user-owned infrastructure, and Nexoas, a multi-tenant commerce platform. I focus on clean data boundaries, practical workflows, and products that can grow beyond the first release.",
+  bio: "I graduated in Computer Science from FAST-NUCES Lahore (2010–2014), and since then I've been almost entirely self-directed in how I build software — picking a stack, sticking with it long enough to actually master it, and going deep rather than wide.\n\nMy approach to building apps starts with the data model, not the UI. Before I write a single component, I want the schema right — proper relationships, RLS policies, and boundaries that won't need to be re-architected six months in. I've written full multi-tenant schemas from scratch (Nexoas has 38 migrations covering everything from theming to trial dunning) because I'd rather spend the extra week upfront than fight the database later.\n\nI'm strict about architecture patterns even when I'm the only developer on a project. I enforce a repository pattern — all database calls live in one layer, components never touch the database directly, hooks mediate between the two. It feels like overhead on day one and pays for itself by month three, especially when I come back to a codebase after weeks away or hand pieces of it off.\n\nI care about consistency more than cleverness. I'd rather have one correct pattern used everywhere than five clever one-offs. That's true for component design (black-box components — props and callbacks only, no reaching into internals), for theming (CSS custom properties driven by data, not hardcoded Tailwind classes), and for how I write documentation that AI coding tools and future-me can both follow.\n\nI build end-to-end: schema, backend logic, admin interfaces, customer-facing storefronts, billing integration, deployment. I've evaluated and integrated payment infrastructure for the Pakistani market (JazzCash, EasyPaisa, Raast QR, payment aggregators), picked billing providers based on real payout constraints (Paddle over Lemon Squeezy), and made deliberate scope cuts to ship faster without cutting corners that matter.\n\nMy current work spans Koder, a prompt-to-project app builder; Nexis, a CMS that keeps content in each user's Supabase project; and Nexoas, a multi-tenant e-commerce SaaS for Pakistani merchants. These products share a practical Next.js, Tailwind, Zod, and Zustand stack, with different data and infrastructure needs.",
   photo: "/profile.jpg",
   resumeUrl: "/resume.pdf",
 };
 
 export const timeline = [
+  {
+    year: "2026 – Present",
+    title: "Creator & Lead Engineer — Koder",
+    subtitle: "Agentic web app builder",
+    description:
+      "Building a prompt-to-project workflow with validated plans, generated Next.js source, an offline starter mode, and optional model-assisted code generation and sandbox previews.",
+  },
+  {
+    year: "2026 – Present",
+    title: "Creator & Lead Engineer — Nexis",
+    subtitle: "Bring-your-own-Supabase headless CMS",
+    description:
+      "Building a visual content-type builder, content editing workflow, and API on top of each user's Supabase project, with optional Cloudflare R2 media storage.",
+  },
   {
     year: "2025 – Present",
     title: "Founder & Full-Stack Developer — Nexoas",

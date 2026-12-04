@@ -6,7 +6,7 @@ export const site = {
   name: profile.name,
   domain: "ayankhan.dev",
   description:
-    "Portfolio of Engineer Salman Ramzan — SaaS founder and full-stack engineer building multi-tenant products end to end.",
+    "Portfolio of Engineer Salman Ramzan — full-stack engineer building agentic developer tools, headless CMS products, and SaaS platforms.",
   nav: [
     { label: "Home", href: "/" },
     { label: "Projects", href: "/projects" },

@@ -69,7 +69,7 @@ export default function Hero({
           >
             {variant === "home" ? (
               <>
-                Hi, I'm <span className="text-foreground">{name}</span>.
+                Hi, I&apos;m <span className="text-foreground">{name}</span>.
                 <br />
                 <span className="text-gradient-blue-amber">
                   {tagline ??

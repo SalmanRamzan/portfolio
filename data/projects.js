@@ -12,6 +12,176 @@ function layerScreenshots(folder, prefix, count, title, description) {
 
 export const projects = [
   {
+    slug: "koder",
+    name: "Koder",
+    tagline:
+      "A web-based agentic app builder that turns a prompt into a plan, generated Next.js source, and a project workspace.",
+    category: "AI Tool",
+    status: "In Development",
+    year: "2026",
+    role: "Creator & Lead Engineer",
+    accent: "#38bdf8",
+    githubUrl: "https://github.com/SalmanRamzan/koder",
+    overview: {
+      problem:
+        "Getting from an app idea to a working codebase usually means repeating planning, scaffolding, and validation by hand. Koder puts those steps into a guided build workflow while keeping the generated source available to inspect and download.",
+      audience:
+        "Founders and developers who want a head start on a modern web app and the ability to take the generated code forward themselves.",
+    },
+    tech: [
+      "Next.js App Router",
+      "React",
+      "Tailwind CSS v4",
+      "shadcn/ui",
+      "Zod",
+      "Zustand",
+      "Supabase",
+      "E2B",
+      "Cloudflare R2",
+    ],
+    features: [
+      {
+        title: "Prompt-to-plan workflow",
+        description:
+          "Validates an app request, produces a structured plan, and runs dependency-ordered tasks to generate project files.",
+      },
+      {
+        title: "Offline starter mode",
+        description:
+          "Builds a deterministic Next.js starter without an LLM key; a configured model can later handle planning and code generation.",
+      },
+      {
+        title: "Editable UI blocks",
+        description:
+          "A gallery of reusable sections lets users preview and configure content and appearance before including blocks in a plan.",
+      },
+      {
+        title: "Source workspace and export",
+        description:
+          "Streams task progress, shows generated files, and packages the source as a downloadable archive.",
+      },
+      {
+        title: "Optional live preview",
+        description:
+          "When E2B is configured, an isolated sandbox installs and compiles generated projects for temporary previews.",
+      },
+    ],
+    architecture: {
+      title: "From prompt to source",
+      description:
+        "Koder validates a prompt against a strict plan schema, builds a task graph, and writes Next.js source from registered blocks and generators. Project progress is persisted and streamed to the workspace; optional model and sandbox services extend the workflow.",
+      points: [
+        "Validated plans and a dependency-ordered task graph",
+        "Deterministic starter generation with an optional model path",
+        "Static plan preview, with isolated E2B previews when configured",
+        "Downloadable source and reviewed provider integrations",
+      ],
+    },
+    challenges: [
+      {
+        title: "Keeping generated code reviewable",
+        description:
+          "Generated files are exposed in the project workspace and checked for allowed paths, imports, exports, syntax, and size before they are saved.",
+      },
+      {
+        title: "Useful builds without a model key",
+        description:
+          "An explicit offline mode runs the same plan schema through deterministic generators, so users can try the workflow before connecting a provider.",
+      },
+      {
+        title: "Safe previews and integrations",
+        description:
+          "Temporary live previews run in an isolated sandbox, while publishing and migration actions require project-owner review and configured credentials.",
+      },
+    ],
+  },
+  {
+    slug: "nexis",
+    name: "Nexis",
+    tagline:
+      "A headless CMS that builds content types and CRUD APIs on a user's own Supabase project, with Cloudflare R2 media.",
+    category: "Headless CMS",
+    status: "In Development",
+    year: "2026",
+    role: "Creator & Lead Engineer",
+    accent: "#2dd4bf",
+    githubUrl: "https://github.com/SalmanRamzan/Nexis",
+    overview: {
+      problem:
+        "A traditional CMS can make content modeling convenient while locking data into its own service. Nexis gives teams a visual editing experience while keeping the content in their own Supabase Postgres database.",
+      audience:
+        "Teams and developers who want a headless CMS, generated content APIs, and direct ownership of their data and storage.",
+    },
+    tech: [
+      "Next.js App Router",
+      "React",
+      "Tailwind CSS v4",
+      "shadcn/ui",
+      "Zod",
+      "Zustand",
+      "Supabase",
+      "Cloudflare R2",
+      "Neon Postgres",
+      "Better Auth",
+    ],
+    features: [
+      {
+        title: "Visual content-type builder",
+        description:
+          "Define fields in the UI, inspect the generated SQL, and apply versioned schema changes to the connected Supabase project.",
+      },
+      {
+        title: "Content and revision management",
+        description:
+          "Create and edit entries with drafts, publishing states, and revision history for each content type.",
+      },
+      {
+        title: "Headless delivery API",
+        description:
+          "Serve published entries through an API keyed to the project and content type, with scoped API-key access.",
+      },
+      {
+        title: "Bring your own data and media",
+        description:
+          "Content stays in the user's Supabase Postgres; media uploads use an optionally connected Cloudflare R2 bucket.",
+      },
+      {
+        title: "Project administration",
+        description:
+          "Manage members, access roles, API keys, webhooks, and an audit log from the CMS workspace.",
+      },
+    ],
+    architecture: {
+      title: "A CMS with two data planes",
+      description:
+        "Nexis uses a Neon-backed control plane for accounts, projects, members, and encrypted connections. Each user's Supabase project is the content data plane, with real tables per content type and a delivery API for published entries. Cloudflare R2 handles optional media storage.",
+      points: [
+        "Next.js App Router UI with Tailwind CSS v4 and shadcn/ui",
+        "Zod validation and Zustand for small UI state",
+        "Versioned SQL migrations and per-type tables in user-owned Supabase",
+        "Neon and Better Auth for accounts and project access",
+        "Cloudflare R2 uploads through presigned URLs",
+      ],
+    },
+    challenges: [
+      {
+        title: "Schema changes users can trust",
+        description:
+          "The content-type builder previews SQL before applying a migration, making database changes visible and reviewable.",
+      },
+      {
+        title: "Separating platform and content data",
+        description:
+          "The control plane stores account and connection metadata, while the user's own Supabase project holds the content and its history.",
+      },
+      {
+        title: "Protecting connected credentials",
+        description:
+          "Project secrets remain on the server, with encrypted storage and access checks around content and API operations.",
+      },
+    ],
+  },
+  {
     slug: "nexoas",
     name: "Nexoas",
     tagline:
