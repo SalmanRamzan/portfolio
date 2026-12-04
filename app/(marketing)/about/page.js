@@ -1,6 +1,5 @@
-import Link from "next/link";
-import { ArrowRight, Download } from "lucide-react";
-import Hero from "../../../components/sections/Hero";
+import Image from "next/image";
+import { Download } from "lucide-react";
 import PageContainer from "../../../components/layout/PageContainer";
 import SectionHeading from "../../../components/shared/SectionHeading";
 import AnimatedSection from "../../../components/shared/AnimatedSection";
@@ -12,25 +11,26 @@ import { profile, skillCategories, beyondCode } from "../../../data/profile";
 
 export const metadata = {
   title: "About",
-  description: profile.bio,
+  description: profile.shortBio,
 };
 
 export default function AboutPage() {
   return (
     <>
-      <Hero
-        variant="about"
-        tagline={`About ${profile.firstName}`}
-        role={profile.role}
-        ctaPrimary={{ label: "View projects", href: "/projects" }}
-        ctaSecondary={{ label: "Get in touch", href: "/contact" }}
-      />
+      <header className="border-b border-border bg-gradient-soft py-16 sm:py-24">
+        <PageContainer>
+          <h1 className="text-4xl font-semibold tracking-tight sm:text-6xl">About {profile.firstName}</h1>
+          <p className="mt-5 max-w-3xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+            {profile.shortBio}
+          </p>
+        </PageContainer>
+      </header>
 
       {/* Intro + photo */}
-      <section className="py-16 sm:py-20">
+      <section className="py-12 sm:py-16">
         <PageContainer>
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1fr_1.4fr] lg:items-center">
-            <AnimatedSection className="order-2 lg:order-1">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1.5fr)_minmax(280px,0.7fr)] lg:items-start">
+            <AnimatedSection>
               <div className="flex flex-col gap-5">
                  <SectionHeading eyebrow="Who I am" title="Engineer, founder, teacher" />
                  <p className="whitespace-pre-line text-muted-foreground">{profile.bio}</p>
@@ -55,19 +55,15 @@ export default function AboutPage() {
               </div>
             </AnimatedSection>
 
-            <AnimatedSection delay={0.1} className="order-1 lg:order-2">
-              <div className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-3xl border border-border bg-card">
-                <div className="bg-grid absolute inset-0 opacity-30" />
-                <div
-                  className="absolute inset-0"
-                  style={{
-                    background:
-                      "radial-gradient(60% 60% at 50% 30%, rgba(99,102,241,0.25), transparent 70%)",
-                  }}
+            <AnimatedSection delay={0.1}>
+              <div className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-2xl bg-card">
+                <Image
+                  src={profile.photo}
+                  alt={profile.name}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 360px"
+                  className="object-cover"
                 />
-                <div className="absolute inset-0 flex items-center justify-center text-sm text-muted-foreground">
-                  {profile.name}
-                </div>
               </div>
             </AnimatedSection>
           </div>

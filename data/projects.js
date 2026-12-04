@@ -1,15 +1,6 @@
 // Static project data. Components import from here — never hardcode content in JSX.
 // Each project is rendered by the single dynamic template at /projects/[slug].
 
-// Builds a screenshot list for a Nexoas layer from its folder, filename prefix, and count.
-function layerScreenshots(folder, prefix, count, title, description) {
-  return Array.from({ length: count }, (_, i) => ({
-    src: `/Nexoas Pics/${folder}/${prefix}-${String(i + 1).padStart(2, "0")}.png`,
-    title: `${title} — screen ${String(i + 1).padStart(2, "0")}`,
-    description,
-  }));
-}
-
 export const projects = [
   {
     slug: "koder",
@@ -21,6 +12,8 @@ export const projects = [
     year: "2026",
     role: "Creator & Lead Engineer",
     accent: "#38bdf8",
+    featured: true,
+    liveUrl: "https://koder-nine.vercel.app/",
     githubUrl: "https://github.com/SalmanRamzan/koder",
     overview: {
       problem:
@@ -94,6 +87,10 @@ export const projects = [
           "Temporary live previews run in an isolated sandbox, while publishing and migration actions require project-owner review and configured credentials.",
       },
     ],
+    screenshots: [
+      { src: "/project-shots/koder/home.png", title: "Koder landing page", description: "A prompt-to-project builder with a preview of generated UI." },
+      { src: "/project-shots/koder/blocks.png", title: "UI block library", description: "A public gallery for exploring and configuring reusable sections." },
+    ],
   },
   {
     slug: "nexis",
@@ -105,6 +102,7 @@ export const projects = [
     year: "2026",
     role: "Creator & Lead Engineer",
     accent: "#2dd4bf",
+    featured: true,
     githubUrl: "https://github.com/SalmanRamzan/Nexis",
     overview: {
       problem:
@@ -191,6 +189,7 @@ export const projects = [
     year: "2025",
     role: "Founder & Lead Engineer",
     accent: "#6366f1",
+    featured: true,
     logo: "/nexoas-favicon-new.png",
     nameLogo: "/nexaos-logo-new.png",
     favicon: "/nexoas-favicon-new.png",
@@ -271,79 +270,9 @@ export const projects = [
           "Paddle's global model needed careful mapping to Pakistani tax and currency rules so merchants never over- or under-charge.",
       },
     ],
-    layers: [
-      {
-        key: "saas",
-        name: "SaaS Landing",
-        description:
-          "The marketing site for Nexoas itself — pitched in both light and dark mode.",
-        screenshots: layerScreenshots(
-          "Saas",
-          "saas",
-          18,
-          "SaaS landing",
-          "Nexoas marketing landing page."
-        ),
-      },
-      {
-        key: "auth",
-        name: "Auth",
-        description:
-          "Sign up, sign in, and account recovery for merchants and shoppers.",
-        screenshots: layerScreenshots(
-          "Auth",
-          "auth",
-          3,
-          "Auth",
-          "Authentication flows."
-        ),
-      },
-      {
-        key: "onboarding",
-        name: "Onboarding",
-        description:
-          "A guided store-setup wizard that takes a new merchant from signup to a live store.",
-        screenshots: layerScreenshots(
-          "Onboarding",
-          "onboarding",
-          6,
-          "Onboarding",
-          "Merchant onboarding wizard."
-        ),
-      },
-      {
-        key: "storeadmin",
-        name: "Store Admin",
-        description:
-          "The merchant dashboard — products, orders, theming, billing, and store settings.",
-        screenshots: layerScreenshots(
-          "Storeadmin",
-          "storeadmin",
-          49,
-          "Store admin",
-          "Merchant admin dashboard."
-        ),
-      },
-      {
-        key: "storefront",
-        name: "Storefront",
-        description:
-          "The tenant-branded storefront customers actually shop on, themed per store.",
-        screenshots: layerScreenshots(
-          "Storefront",
-          "storefront",
-          21,
-          "Storefront",
-          "Tenant storefront."
-        ),
-      },
-      {
-        key: "superadmin",
-        name: "Super Admin",
-        description:
-          "Platform-level admin for managing tenants, plans, and billing. Screenshots coming soon.",
-        screenshots: [],
-      },
+    screenshots: [
+      { src: "/project-shots/nexoas/home.png", title: "Nexoas storefront platform", description: "The current public landing page for merchants." },
+      { src: "/project-shots/nexoas/login.png", title: "Merchant sign-in", description: "The store dashboard sign-in experience." },
     ],
   },
   {
@@ -431,22 +360,7 @@ export const projects = [
       },
     ],
     screenshots: [
-      {
-        title: "Guided editor",
-        description: "Step-by-step form that turns your story into structured data.",
-      },
-      {
-        title: "Live preview",
-        description: "Watch your resume take shape as you type.",
-      },
-      {
-        title: "Template gallery",
-        description: "ATS-friendly templates for every career stage.",
-      },
-      {
-        title: "One-click PDF export",
-        description: "Download a polished, recruiter-ready PDF in seconds.",
-      },
+      { src: "/project-shots/cv-craft/home.png", title: "CV Craft landing page", description: "The resume builder's live preview and entry point." },
     ],
   },
   {
@@ -534,26 +448,7 @@ export const projects = [
       },
     ],
     screenshots: [
-      {
-        title: "Home feed",
-        description: "Every vertical — movies, events, travel, stays — in one scroll.",
-      },
-      {
-        title: "Movie & event details",
-        description: "Showtimes, venues, and tickets in a clean detail view.",
-      },
-      {
-        title: "Bus & train booking",
-        description: "Route search with seat selection and fare breakdown.",
-      },
-      {
-        title: "Hotel stays",
-        description: "Curated hotel listings with photos, amenities, and pricing.",
-      },
-      {
-        title: "Journey itinerary",
-        description: "Chain bookings into a single plan for the whole trip.",
-      },
+      { src: "/project-shots/ticket-karu/home.png", title: "Ticket Karu landing page", description: "The booking platform's current public home screen." },
     ],
   },
   {
@@ -640,22 +535,7 @@ export const projects = [
       },
     ],
     screenshots: [
-      {
-        title: "Homepage",
-        description: "Lush hero with curated plant collections.",
-      },
-      {
-        title: "Plants catalog",
-        description: "Indoor plants with care badges and pricing.",
-      },
-      {
-        title: "Pots & planters",
-        description: "Matching pots for every aesthetic.",
-      },
-      {
-        title: "Product detail",
-        description: "Care guide, sizes, and styling tips on every page.",
-      },
+      { src: "/project-shots/gree-souq/home.png", title: "Gree Souq storefront", description: "The plant store's current public landing page." },
     ],
   },
   {
@@ -742,22 +622,7 @@ export const projects = [
       },
     ],
     screenshots: [
-      {
-        title: "Homepage",
-        description: "Editorial hero with seasonal collection highlights.",
-      },
-      {
-        title: "Shop the collection",
-        description: "Tightly curated clothing grid.",
-      },
-      {
-        title: "Lookbook",
-        description: "Shoppable outfits styled end-to-end.",
-      },
-      {
-        title: "Product detail",
-        description: "Fabric, fit, and styling notes on every PDP.",
-      },
+      { src: "/project-shots/glowing-cosmetics/home.png", title: "Glowing storefront", description: "The fashion store's current public landing page." },
     ],
   },
   {
@@ -844,22 +709,7 @@ export const projects = [
       },
     ],
     screenshots: [
-      {
-        title: "Home",
-        description: "Hero banner + trending, top-rated, and genre rails.",
-      },
-      {
-        title: "Browse by genre",
-        description: "Dedicated rows for Action, Comedy, Drama, and more.",
-      },
-      {
-        title: "Detail page",
-        description: "Synopsis, cast, ratings, and embedded trailer.",
-      },
-      {
-        title: "Search",
-        description: "Debounced search across movies and TV.",
-      },
+      { src: "/project-shots/flixnet/home.png", title: "Flixnet browsing screen", description: "A featured title in the current streaming catalog UI." },
     ],
   },
   {
@@ -946,22 +796,7 @@ export const projects = [
       },
     ],
     screenshots: [
-      {
-        title: "Home",
-        description: "Hero introducing the library and its philosophy.",
-      },
-      {
-        title: "Component docs",
-        description: "Live preview alongside copy-ready source.",
-      },
-      {
-        title: "Patterns",
-        description: "Composable sections and full UI patterns.",
-      },
-      {
-        title: "Foundations",
-        description: "Colors, typography, and motion tokens.",
-      },
+      { src: "/project-shots/one-uix/home.png", title: "One UIX landing page", description: "The component library's current public home screen." },
     ],
   },
 ];

@@ -127,7 +127,7 @@ export default function Hero({
           <div className="pointer-events-none absolute -inset-6 -z-10 rounded-[2.5rem] bg-brand/15 blur-3xl" />
           <div className="gradient-border relative aspect-square overflow-hidden rounded-3xl bg-card shadow-elevated">
             <Image
-              src="/salman-ramzan.jpg"
+              src={profile.photo}
               alt={name}
               fill
               priority

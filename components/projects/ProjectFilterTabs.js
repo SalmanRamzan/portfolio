@@ -8,15 +8,14 @@ import { cn } from "../../lib/utils";
  */
 export default function ProjectFilterTabs({ categories, active, onChange }) {
   return (
-    <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter projects">
+    <div className="flex flex-wrap gap-2" role="group" aria-label="Filter projects">
       {categories.map((cat) => {
         const isActive = cat === active;
         return (
           <button
             key={cat}
             type="button"
-            role="tab"
-            aria-selected={isActive}
+            aria-pressed={isActive}
             onClick={() => onChange(cat)}
             className={cn(
               "rounded-full border px-4 py-2 text-sm font-medium transition-all duration-200 ease-smooth focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",

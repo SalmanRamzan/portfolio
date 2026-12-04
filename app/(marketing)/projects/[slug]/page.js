@@ -9,6 +9,7 @@ import SectionHeading from "../../../../components/shared/SectionHeading";
 import StatusBadge from "../../../../components/projects/StatusBadge";
 import TechBadge from "../../../../components/projects/TechBadge";
 import FeatureGrid from "../../../../components/projects/FeatureGrid";
+import ProjectGallery from "../../../../components/projects/ProjectGallery";
 import { Button } from "../../../../components/ui/button";
 
 export function generateStaticParams() {
@@ -60,7 +61,7 @@ export default async function ProjectDetailPage({ params }) {
               </span>
             </div>
 
-            <h1 className="max-w-3xl text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl text-gradient">
+            <h1 className="max-w-3xl text-4xl font-semibold leading-[1.05] tracking-tight text-foreground sm:text-5xl lg:text-6xl">
               {project.nameLogo ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
@@ -97,6 +98,8 @@ export default async function ProjectDetailPage({ params }) {
           </AnimatedSection>
         </PageContainer>
       </section>
+
+      <ProjectGallery screenshots={project.screenshots} projectName={project.name} />
 
       {/* Overview */}
       <section className="py-16 sm:py-20">
@@ -185,115 +188,6 @@ export default async function ProjectDetailPage({ params }) {
           </div>
         </PageContainer>
       </section>
-
-      {/* Screenshots — grouped by layer when available, flat otherwise */}
-      {project.layers?.length > 0 ? (
-        <section className="py-16 sm:py-20">
-          <PageContainer>
-            <div className="flex flex-col gap-14">
-              <SectionHeading
-                eyebrow="Screenshots"
-                title="See it in action"
-                subtitle="Screens from each layer of the product."
-              />
-              {project.layers.map((layer) => (
-                <div key={layer.key} className="flex flex-col gap-6">
-                  <div className="flex flex-col gap-1">
-                    <h3 className="text-h3">{layer.name}</h3>
-                    {layer.description && (
-                      <p className="text-sm text-muted-foreground">{layer.description}</p>
-                    )}
-                  </div>
-                  {layer.screenshots?.length > 0 ? (
-                    <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                      {layer.screenshots.map((shot, i) => (
-                        <AnimatedSection key={shot.src || shot.title} delay={(i % 3) * 0.06}>
-                          <figure className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card">
-                            <div className="relative aspect-[16/10] w-full overflow-hidden bg-background">
-                              {shot.src ? (
-                                // eslint-disable-next-line @next/next/no-img-element
-                                <img
-                                  src={shot.src}
-                                  alt={shot.title}
-                                  loading="lazy"
-                                  className="h-full w-full object-cover object-top transition-transform duration-300 ease-smooth group-hover:scale-[1.03]"
-                                />
-                              ) : (
-                                <div className="flex h-full w-full items-center justify-center text-sm text-muted-foreground">
-                                  Screenshot coming soon
-                                </div>
-                              )}
-                            </div>
-                            <figcaption className="flex flex-col gap-1 p-4">
-                              <span className="text-sm font-semibold tracking-tight">
-                                {shot.title}
-                              </span>
-                              {shot.description && (
-                                <span className="text-xs text-muted-foreground">
-                                  {shot.description}
-                                </span>
-                              )}
-                            </figcaption>
-                          </figure>
-                        </AnimatedSection>
-                      ))}
-                    </div>
-                  ) : (
-                    <div className="flex items-center justify-center rounded-2xl border border-dashed border-border bg-card/40 p-10 text-sm text-muted-foreground">
-                      Screenshots coming soon
-                    </div>
-                  )}
-                </div>
-              ))}
-            </div>
-          </PageContainer>
-        </section>
-      ) : project.screenshots?.length > 0 ? (
-        <section className="py-16 sm:py-20">
-          <PageContainer>
-            <div className="flex flex-col gap-10">
-              <SectionHeading
-                eyebrow="Screenshots"
-                title="See it in action"
-                subtitle="Screens from the live product."
-              />
-              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                {project.screenshots.map((shot, i) => (
-                  <AnimatedSection key={shot.src || shot.title} delay={(i % 3) * 0.06}>
-                    <figure className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card">
-                      <div className="relative aspect-[16/10] w-full overflow-hidden bg-background">
-                        {shot.src ? (
-                          // eslint-disable-next-line @next/next/no-img-element
-                          <img
-                            src={shot.src}
-                            alt={shot.title}
-                            loading="lazy"
-                            className="h-full w-full object-cover object-top transition-transform duration-300 ease-smooth group-hover:scale-[1.03]"
-                          />
-                        ) : (
-                          <div className="flex h-full w-full items-center justify-center text-sm text-muted-foreground">
-                            Screenshot coming soon
-                          </div>
-                        )}
-                      </div>
-                      <figcaption className="flex flex-col gap-1 p-4">
-                        <span className="text-sm font-semibold tracking-tight">
-                          {shot.title}
-                        </span>
-                        {shot.description && (
-                          <span className="text-xs text-muted-foreground">
-                            {shot.description}
-                          </span>
-                        )}
-                      </figcaption>
-                    </figure>
-                  </AnimatedSection>
-                ))}
-              </div>
-            </div>
-          </PageContainer>
-        </section>
-      ) : null}
 
       {/* Prev / Next */}
       <section className="border-t border-border py-10">

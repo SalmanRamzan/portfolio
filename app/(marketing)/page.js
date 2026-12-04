@@ -35,7 +35,7 @@ export default function HomePage() {
                 </Link>
               </Button>
             </div>
-            <ProjectGrid projects={projects} />
+            <ProjectGrid projects={projects.filter((project) => project.featured)} />
           </div>
         </PageContainer>
       </section>
