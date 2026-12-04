@@ -18,24 +18,24 @@ export default function HomePage() {
     <>
       <Hero />
 
-      {/* Featured projects */}
+      {/* All projects */}
       <section className="py-20 sm:py-24">
         <PageContainer>
           <div className="flex flex-col gap-10">
             <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
               <SectionHeading
                 eyebrow="Selected work"
-                title="Selected projects"
-                subtitle="Developer tools and SaaS products, from prototypes to live platforms."
+                title="All projects"
+                subtitle="Developer tools, SaaS products, and web apps I've built."
               />
               <Button asChild variant="ghost" className="shrink-0">
                 <Link href="/projects">
-                  All projects
+                  Browse by type
                   <ArrowRight className="h-4 w-4" />
                 </Link>
               </Button>
             </div>
-            <ProjectGrid projects={projects.filter((project) => project.featured)} />
+            <ProjectGrid projects={projects} />
           </div>
         </PageContainer>
       </section>

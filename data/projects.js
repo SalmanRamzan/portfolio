@@ -98,11 +98,12 @@ export const projects = [
     tagline:
       "A headless CMS that builds content types and CRUD APIs on a user's own Supabase project, with Cloudflare R2 media.",
     category: "Headless CMS",
-    status: "In Development",
+    status: "Live",
     year: "2026",
     role: "Creator & Lead Engineer",
     accent: "#2dd4bf",
     featured: true,
+    liveUrl: "https://nexis-nine-sepia.vercel.app/",
     githubUrl: "https://github.com/SalmanRamzan/Nexis",
     overview: {
       problem:
@@ -178,6 +179,10 @@ export const projects = [
           "Project secrets remain on the server, with encrypted storage and access checks around content and API operations.",
       },
     ],
+    screenshots: [
+      { src: "/project-shots/nexis/home.png", title: "Nexis public landing page", description: "The current public site, branded OwnCMS, showing its content-type builder." },
+      { src: "/project-shots/nexis/features.png", title: "CMS features", description: "Content modeling, editorial workflow, and delivery features on the live site." },
+    ],
   },
   {
     slug: "nexoas",
@@ -194,7 +199,7 @@ export const projects = [
     nameLogo: "/nexaos-logo-new.png",
     favicon: "/nexoas-favicon-new.png",
     liveUrl: "https://www.nexoas.com/",
-    githubUrl: "https://github.com/SalmanRamzan",
+    githubUrl: "https://github.com/SalmanRamzan/nexoas",
     overview: {
       problem:
         "Pakistani SMB merchants are locked out of modern commerce tooling — global platforms ignore local payment rails, tax rules, and the realities of running a store on a thin margin. Nexoas gives them a storefront that feels native, not bolted on.",
@@ -286,7 +291,7 @@ export const projects = [
     role: "Creator & Engineer",
     accent: "#f59e0b",
     liveUrl: "https://cv-craft-one.vercel.app/",
-    githubUrl: "https://github.com/SalmanRamzan",
+    githubUrl: "https://github.com/SalmanRamzan/cv-craft",
     overview: {
       problem:
         "Most resumes live as fragile Word docs that break with every edit and quietly fail ATS scans. CV Craft turns a career into structured data and renders it into a clean, consistent document every single time — so candidates always put their best foot forward.",
@@ -374,7 +379,7 @@ export const projects = [
     role: "Full-stack Engineer",
     accent: "#ef4444",
     liveUrl: "https://ticket-karu.vercel.app/",
-    githubUrl: "https://github.com/SalmanRamzan",
+    githubUrl: "https://github.com/SalmanRamzan/ticket-karu",
     overview: {
       problem:
         "Booking a movie ticket, a bus seat, and a hotel room in Pakistan means jumping between three or four apps, each with its own account, payment method, and UX. Ticket Karu unifies the whole journey into one flow.",
@@ -462,7 +467,7 @@ export const projects = [
     role: "Frontend Engineer",
     accent: "#10b981",
     liveUrl: "https://greensouq-cyan.vercel.app/",
-    githubUrl: "https://github.com/SalmanRamzan",
+    githubUrl: "https://github.com/SalmanRamzan/greensouq",
     overview: {
       problem:
         "Buying plants online usually means inconsistent care info, ugly product photos, and no sense of how a plant will look in your space. Gree Souq treats greenery like the design object it is.",
@@ -549,7 +554,7 @@ export const projects = [
     role: "Frontend Engineer",
     accent: "#ec4899",
     liveUrl: "https://glowing-evny.vercel.app/",
-    githubUrl: "https://github.com/SalmanRamzan",
+    githubUrl: "https://github.com/SalmanRamzan/glowing",
     overview: {
       problem:
         "Fast fashion is loud, luxury fashion is unreachable — there's a missing middle for everyday wear that feels premium without the premium price tag. Glowing Cosmetics fills that gap.",
@@ -636,7 +641,7 @@ export const projects = [
     role: "Frontend Engineer",
     accent: "#dc2626",
     liveUrl: "https://flixnet-jade.vercel.app/",
-    githubUrl: "https://github.com/SalmanRamzan",
+    githubUrl: "https://github.com/SalmanRamzan/flixnet",
     overview: {
       problem:
         "Streaming catalogs are massive and hard to navigate. Flixnet rebuilds the Netflix-style browse experience on top of TMDB's rich metadata so discovering what to watch feels fast and fun.",
@@ -723,7 +728,7 @@ export const projects = [
     role: "Author & Maintainer",
     accent: "#8b5cf6",
     liveUrl: "https://one-uix.vercel.app/",
-    githubUrl: "https://github.com/SalmanRamzan",
+    githubUrl: "https://github.com/SalmanRamzan/one-uix",
     overview: {
       problem:
         "Most component libraries force you into a design system, a build step, or a runtime. One UIX gives you the visual polish of a design system with the simplicity of copy-paste — drop the component in, tweak the props, ship.",
