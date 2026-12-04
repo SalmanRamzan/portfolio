@@ -11,7 +11,7 @@ export const metadata = {
 export default function ProjectsPage() {
   return (
     <>
-      <header className="border-b border-border bg-gradient-soft py-16 sm:py-24">
+      <header className="border-b border-border bg-gradient-soft py-12 sm:py-16">
         <PageContainer>
           <h1 className="max-w-3xl text-4xl font-semibold tracking-tight text-foreground sm:text-6xl">
             Projects
@@ -22,7 +22,7 @@ export default function ProjectsPage() {
         </PageContainer>
       </header>
 
-      <section className="py-10 sm:py-14">
+      <section className="py-8 sm:py-12">
         <PageContainer>
           <ProjectsExplorer projects={projects} />
         </PageContainer>

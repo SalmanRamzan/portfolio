@@ -21,7 +21,7 @@ export default function CTABanner({
           <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-accent/15 blur-[120px]" />
           <div className="pointer-events-none absolute -bottom-20 -left-20 h-64 w-64 rounded-full bg-accent/10 blur-[120px]" />
           <div className="relative mx-auto flex max-w-2xl flex-col items-center gap-5">
-            <h2 className="text-h1 text-gradient">
+            <h2 className="text-h1 text-foreground">
               {title}
             </h2>
             <p className="text-body-lg text-muted-foreground">

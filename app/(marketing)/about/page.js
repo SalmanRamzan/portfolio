@@ -44,14 +44,16 @@ export default function AboutPage() {
                    well-architected product faster without cutting corners on
                    quality or consistency.
                  </p>
-                 <div className="flex flex-wrap gap-3 pt-1">
-                   <Button asChild variant="subtle" size="lg">
-                     <a href={profile.resumeUrl} download>
-                       <Download className="h-4 w-4" />
-                       Download CV
-                     </a>
-                   </Button>
-                 </div>
+                 {profile.resumeUrl && (
+                   <div className="flex flex-wrap gap-3 pt-1">
+                     <Button asChild variant="subtle" size="lg">
+                       <a href={profile.resumeUrl} download>
+                         <Download className="h-4 w-4" />
+                         Download CV
+                       </a>
+                     </Button>
+                   </div>
+                 )}
               </div>
             </AnimatedSection>
 

@@ -25,8 +25,8 @@ export default function HomePage() {
             <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
               <SectionHeading
                 eyebrow="Selected work"
-                title="Products I've shipped"
-                subtitle="A few end-to-end builds spanning architecture, product, and polish."
+                title="Selected projects"
+                subtitle="Developer tools and SaaS products, from prototypes to live platforms."
               />
               <Button asChild variant="ghost" className="shrink-0">
                 <Link href="/projects">
@@ -62,7 +62,7 @@ export default function HomePage() {
                 title="A product engineer who ships."
                 subtitle={profile.shortBio}
               />
-              <p className="max-w-xl whitespace-pre-line text-muted-foreground">{profile.bio}</p>
+              <p className="max-w-xl text-body-lg text-muted-foreground">I start with the data model, keep the boundaries clear, and carry products through to deployment.</p>
               <div>
                 <Button asChild variant="outline">
                   <Link href="/about">

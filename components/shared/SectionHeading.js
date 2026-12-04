@@ -6,7 +6,6 @@ import AnimatedSection from "./AnimatedSection";
  * Used across Home, Projects, About, Contact.
  */
 export default function SectionHeading({
-  eyebrow,
   title,
   subtitle,
   align = "left",
@@ -20,12 +19,7 @@ export default function SectionHeading({
         className
       )}
     >
-      {eyebrow && (
-        <span className="text-overline text-brand">
-          {eyebrow}
-        </span>
-      )}
-      <h2 className="text-h1 text-gradient">
+      <h2 className="text-h1 text-foreground">
         {title}
       </h2>
       {subtitle && (

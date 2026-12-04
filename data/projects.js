@@ -193,7 +193,7 @@ export const projects = [
     logo: "/nexoas-favicon-new.png",
     nameLogo: "/nexaos-logo-new.png",
     favicon: "/nexoas-favicon-new.png",
-    liveUrl: "https://nexoas.vercel.app/",
+    liveUrl: "https://www.nexoas.com/",
     githubUrl: "https://github.com/SalmanRamzan",
     overview: {
       problem:
