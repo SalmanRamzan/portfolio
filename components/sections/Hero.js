@@ -44,7 +44,7 @@ export default function Hero({
       <div className="pointer-events-none absolute -top-48 left-1/2 -z-10 h-[560px] w-[560px] -translate-x-1/2 rounded-full bg-brand/12 blur-[160px]" />
       <div className="pointer-events-none absolute -bottom-56 -right-32 -z-10 h-[480px] w-[480px] rounded-full bg-accent/14 blur-[150px]" />
 
-      <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-14 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-[1.35fr_1fr] lg:px-10">
+      <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-10 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-[1.35fr_1fr] lg:px-10">
         <motion.div
           variants={container}
           initial="hidden"
@@ -103,17 +103,16 @@ export default function Hero({
           variants={item}
           initial="hidden"
           animate="show"
-          className="relative mx-auto w-full max-w-sm"
+          className="relative mx-auto w-full max-w-[285px]"
         >
           {/* Soft glow halo behind the portrait */}
-          <div className="pointer-events-none absolute -inset-6 -z-10 rounded-[2.5rem] bg-brand/15 blur-3xl" />
-          <div className="gradient-border relative aspect-square overflow-hidden rounded-3xl bg-card shadow-elevated">
+          <div className="gradient-border relative aspect-[285/291] overflow-hidden rounded-2xl bg-card shadow-elevated">
             <Image
               src={profile.photo}
               alt={name}
               fill
               priority
-              sizes="(max-width: 1024px) 80vw, 400px"
+              sizes="285px"
               className="object-cover"
             />
             {/* Subtle inner vignette for depth */}

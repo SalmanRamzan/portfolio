@@ -22,7 +22,7 @@ export default function AnimatedSection({
   return (
     <MotionTag
       className={cn(className)}
-      initial={reduce ? { opacity: 0 } : { opacity: 0, y }}
+      initial={reduce ? false : { opacity: 1, y: Math.min(y, 12) }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once, margin: "-80px" }}
       transition={{

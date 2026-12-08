@@ -11,35 +11,44 @@ import AnimatedSection from "../../components/shared/AnimatedSection";
 import { Button } from "../../components/ui/button";
 import { projects } from "../../data/projects";
 import { profile, timeline } from "../../data/profile";
-import { techStack } from "../../data/site";
 
 export const metadata = {
   alternates: { canonical: "/" },
 };
 
 export default function HomePage() {
+  const featuredProjects = projects.filter((project) => project.featured);
+  const moreProjects = projects.filter((project) => !project.featured);
+
   return (
     <>
       <Hero />
 
-      {/* All projects */}
-      <section className="py-20 sm:py-24">
+      {/* All projects, with the current products leading the page */}
+      <section className="py-16 sm:py-20">
         <PageContainer>
           <div className="flex flex-col gap-10">
             <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
               <SectionHeading
                 eyebrow="Selected work"
-                title="All projects"
-                subtitle="Developer tools, SaaS products, and web apps I've built."
+                title="Current products"
+                subtitle="The developer tools and platforms I'm building now."
               />
               <Button asChild variant="ghost" className="shrink-0">
                 <Link href="/projects">
-                  Browse by type
+                  Browse all projects
                   <ArrowRight className="h-4 w-4" />
                 </Link>
               </Button>
             </div>
-            <ProjectGrid projects={projects} />
+            <ProjectGrid projects={featuredProjects} />
+            <div className="flex flex-col gap-5 pt-8 sm:pt-12">
+              <div className="flex items-baseline justify-between gap-4">
+                <h3 className="text-2xl font-semibold tracking-tight sm:text-3xl">More work</h3>
+                <span className="text-sm text-muted-foreground">{moreProjects.length} more projects</span>
+              </div>
+              <ProjectGrid projects={moreProjects} />
+            </div>
           </div>
         </PageContainer>
       </section>
@@ -48,9 +57,7 @@ export default function HomePage() {
       <section className="border-y border-border bg-gradient-soft py-14">
         <PageContainer>
           <AnimatedSection className="flex flex-col gap-6">
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
-              Tools I reach for
-            </span>
+            <h2 className="text-lg font-semibold">Core stack</h2>
             <TechMarquee />
           </AnimatedSection>
         </PageContainer>
