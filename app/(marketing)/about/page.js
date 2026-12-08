@@ -7,7 +7,7 @@ import Timeline from "../../../components/about/Timeline";
 import SkillCategory from "../../../components/about/SkillCategory";
 import CTABanner from "../../../components/sections/CTABanner";
 import { Button } from "../../../components/ui/button";
-import { profile, skillCategories, beyondCode } from "../../../data/profile";
+import { profile, skillCategories } from "../../../data/profile";
 
 export const metadata = {
   title: "About",
@@ -40,7 +40,7 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1.5fr)_minmax(280px,0.7fr)] lg:items-start">
             <AnimatedSection>
               <div className="flex flex-col gap-5">
-                 <SectionHeading eyebrow="Who I am" title="Engineer, founder, teacher" />
+                 <SectionHeading eyebrow="Who I am" title="Engineer and founder" />
                  <p className="whitespace-pre-line text-muted-foreground">{profile.bio}</p>
                  <p className="text-muted-foreground">
                    Based in {profile.location}. {profile.availabilityNote}
@@ -108,24 +108,6 @@ export default function AboutPage() {
                 <SkillCategory key={cat.title} title={cat.title} skills={cat.skills} />
               ))}
             </div>
-          </div>
-        </PageContainer>
-      </section>
-
-      {/* Beyond code */}
-      <section className="border-t border-border bg-card/30 py-16 sm:py-20">
-        <PageContainer>
-          <div className="flex flex-col gap-8">
-            <SectionHeading eyebrow="Beyond code" title="What I do when I'm not shipping" />
-            <ul className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-              {beyondCode.map((item, i) => (
-                <AnimatedSection key={item} delay={i * 0.06}>
-                  <li className="flex h-full items-center rounded-2xl border border-border bg-background p-5 text-sm text-foreground/90">
-                    {item}
-                  </li>
-                </AnimatedSection>
-              ))}
-            </ul>
           </div>
         </PageContainer>
       </section>

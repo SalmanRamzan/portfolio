@@ -17,8 +17,9 @@ export const metadata = {
 };
 
 export default function HomePage() {
-  const featuredProjects = projects.filter((project) => project.featured);
-  const moreProjects = projects.filter((project) => !project.featured);
+  const featuredProjects = projects.filter((project) => project.featured).sort((a, b) => Number(b.slug === "nexoas") - Number(a.slug === "nexoas"));
+  const moreProjects = projects.filter((project) => !project.featured && !project.archive);
+  const archiveProjects = projects.filter((project) => project.archive);
 
   return (
     <>
@@ -48,6 +49,10 @@ export default function HomePage() {
                 <span className="text-sm text-muted-foreground">{moreProjects.length} more projects</span>
               </div>
               <ProjectGrid projects={moreProjects} />
+            </div>
+            <div className="flex flex-col gap-5 pt-8 sm:pt-12">
+              <h3 className="text-2xl font-semibold tracking-tight sm:text-3xl">Earlier experiments</h3>
+              <ProjectGrid projects={archiveProjects} />
             </div>
           </div>
         </PageContainer>

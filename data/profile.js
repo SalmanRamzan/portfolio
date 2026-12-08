@@ -7,11 +7,12 @@ export const profile = {
   role: "SaaS Founder & Full-stack Engineer",
   heroTagline: "Full-stack engineer & SaaS founder.",
   heroSummary:
-    "I build full-stack products with Next.js, TypeScript, PostgreSQL, and Supabase—from secure data models and APIs to responsive interfaces and deployment. My work on Koder, Nexis, and Nexoas brings together multi-tenant SaaS architecture and agentic AI workflows.",
+    "I build full-stack products with Next.js, JavaScript and TypeScript, PostgreSQL, and Supabase—from secure data models and APIs to responsive interfaces and deployment. My work on Koder, Nexis, and Nexoas brings together multi-tenant SaaS architecture and agentic AI workflows.",
   location: "Pakistan",
   email: "salman.ramzan23@gmail.com",
   whatsapp: "+923156029913",
   github: "https://github.com/SalmanRamzan",
+  linkedin: "https://www.linkedin.com/in/engineer-salman-ramzan-57b1858a",
   available: true,
   availabilityNote:
     "Currently building Koder, Nexis, and Nexoas while taking on a small number of advisory and freelance engagements.",
@@ -53,17 +54,17 @@ export const timeline = [
   },
   {
     year: "2019 – Present",
-    title: "Independent Full-Stack Developer",
-    subtitle: "Self-directed product work",
+    title: "Independent Product Development",
+    subtitle: "Koder, Nexis, Nexoas, and CV Craft",
     description:
-      "Self-directed development across multiple product concepts, refining a consistent architectural approach — Next.js App Router, Supabase, Tailwind, shadcn/ui — applied across every project regardless of domain. Established personal engineering standards (repository pattern, black-box components, scoped theming) that I now bring to every new build from day one.",
+      "Built and iterated on developer tools, a headless CMS, a commerce platform, and a resume builder using Next.js App Router, Supabase, Tailwind CSS, and a repository-layer approach.",
   },
 ];
 
 export const skillCategories = [
   {
     title: "Languages & Frameworks",
-    skills: ["JavaScript", "React", "Next.js", "Node.js", "TypeScript"],
+    skills: ["JavaScript", "TypeScript", "React", "Next.js", "Node.js"],
   },
   {
     title: "Frontend & Design",
@@ -77,10 +78,4 @@ export const skillCategories = [
     title: "Infra & Tooling",
     skills: ["Cloudflare R2", "Vercel", "Paddle", "Stripe", "CI/CD"],
   },
-];
-
-export const beyondCode = [
-  "Mentoring early-career engineers",
-  "Writing about SaaS architecture",
-  "Teaching technical concepts in plain language",
 ];

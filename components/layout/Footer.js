@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Mail } from "lucide-react";
-import { GithubIcon, WhatsappIcon } from "../ui/social-icons";
+import { GithubIcon, LinkedinIcon, WhatsappIcon } from "../ui/social-icons";
 import { site } from "../../data/site";
 import { profile } from "../../data/profile";
 import PageContainer from "./PageContainer";
@@ -8,6 +8,7 @@ import Logo from "./Logo";
 
 const socialIcons = {
   GitHub: GithubIcon,
+  LinkedIn: LinkedinIcon,
   Email: Mail,
   WhatsApp: WhatsappIcon,
 };

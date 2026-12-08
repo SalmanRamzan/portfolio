@@ -113,6 +113,22 @@ export default async function ProjectDetailPage({ params }) {
 
       <ProjectGallery screenshots={project.screenshots} projectName={project.name} />
 
+      {project.caseStudy && (
+        <section className="border-b border-border py-16 sm:py-20">
+          <PageContainer>
+            <h2 className="text-h1">Nexoas: from problem to product</h2>
+            <div className="mt-8 grid gap-8 md:grid-cols-3">
+              {project.caseStudy.map((part) => (
+                <div key={part.title} className="border-t border-border pt-5">
+                  <h3 className="text-lg font-semibold">{part.title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{part.body}</p>
+                </div>
+              ))}
+            </div>
+          </PageContainer>
+        </section>
+      )}
+
       {/* Overview */}
       <section className="py-16 sm:py-20">
         <PageContainer>

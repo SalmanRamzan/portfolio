@@ -15,6 +15,7 @@ export const site = {
   ],
   socials: [
     { label: "GitHub", href: profile.github },
+    { label: "LinkedIn", href: profile.linkedin },
     { label: "Email", href: `mailto:${profile.email}` },
     { label: "WhatsApp", href: `https://wa.me/${profile.whatsapp.slice(1)}` },
   ],

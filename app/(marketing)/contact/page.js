@@ -1,5 +1,5 @@
 import { ArrowUpRight, Mail, MapPin } from "lucide-react";
-import { GithubIcon, WhatsappIcon } from "../../../components/ui/social-icons";
+import { GithubIcon, LinkedinIcon, WhatsappIcon } from "../../../components/ui/social-icons";
 import PageContainer from "../../../components/layout/PageContainer";
 import SectionHeading from "../../../components/shared/SectionHeading";
 import { profile } from "../../../data/profile";
@@ -78,6 +78,9 @@ export default function ContactPage() {
               <span className="inline-flex items-center gap-2"><MapPin className="h-4 w-4" />{profile.location}</span>
               <a href={profile.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-sm hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
                 <GithubIcon className="h-4 w-4" /> GitHub <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+              <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-sm hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
+                <LinkedinIcon className="h-4 w-4" /> LinkedIn <ArrowUpRight className="h-3.5 w-3.5" />
               </a>
             </div>
           </div>

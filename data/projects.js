@@ -195,6 +195,11 @@ export const projects = [
     role: "Founder & Lead Engineer",
     accent: "#6366f1",
     featured: true,
+    caseStudy: [
+      { title: "The problem", body: "Pakistani merchants need storefronts that fit local operations and payment options while keeping each store's data isolated." },
+      { title: "The architecture", body: "I designed six product layers around a shared repository boundary and a 38-migration Supabase schema. Row-level security and per-store themes keep tenant data and presentation separate." },
+      { title: "Payments and delivery", body: "I evaluated JazzCash, EasyPaisa, Raast QR, and subscription providers against regional payout constraints. The public site and merchant sign-in are live; subscriber outcomes are not yet available." },
+    ],
     logo: "/nexoas-favicon-new.png",
     nameLogo: "/nexaos-logo-new.png",
     favicon: "/nexoas-favicon-new.png",
@@ -207,7 +212,7 @@ export const projects = [
         "Local retailers, boutique brands, and wholesalers who need a multi-store backend without enterprise pricing or engineering overhead.",
     },
     tech: [
-      "Next.js (App Router, JS)",
+      "Next.js App Router",
       "React",
       "Tailwind CSS",
       "shadcn/ui",
@@ -238,7 +243,7 @@ export const projects = [
       {
         title: "Local-first billing",
         description:
-          "Paddle billing integration tuned for regional tax and currency handling out of the box.",
+          "Paddle was selected after evaluating regional payout and billing constraints.",
       },
       {
         title: "Asset pipeline",
@@ -255,7 +260,7 @@ export const projects = [
         "38-version migration history, fully reversible",
         "Edge tenant resolution with cookie-based store context",
         "Repository pattern isolating domain logic from the data adapter",
-        "Paddle webhooks reconciled in a durable queue",
+        "Subscription provider selected against regional payout constraints",
       ],
     },
     challenges: [
@@ -458,6 +463,7 @@ export const projects = [
   },
   {
     slug: "gree-souq",
+    archive: true,
     name: "Gree Souq",
     tagline:
       "Bring nature's touch to your home. Discover premium indoor plants, pots, and gardening essentials — carefully curated.",
@@ -545,6 +551,7 @@ export const projects = [
   },
   {
     slug: "glowing-cosmetics",
+    archive: true,
     name: "Glowing Cosmetics",
     tagline:
       "Elevate your fashion. Discover premium clothing that blends timeless elegance with modern comfort.",
@@ -632,6 +639,7 @@ export const projects = [
   },
   {
     slug: "flixnet",
+    archive: true,
     name: "Flixnet",
     tagline:
       "A Netflix-inspired streaming UI built on top of the TMDB API — browse, search, and queue what to watch next.",
