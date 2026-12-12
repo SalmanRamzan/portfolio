@@ -185,6 +185,78 @@ export const projects = [
     ],
   },
   {
+    slug: "nextpress",
+    name: "NextPress",
+    tagline:
+      "An in-progress, single-site CMS with a visual content model, editorial admin, and self-hosted Supabase and Cloudflare R2 integrations.",
+    category: "CMS",
+    status: "In Development",
+    year: "2026",
+    role: "Creator & Lead Engineer",
+    accent: "#f97316",
+    featured: false,
+    liveUrl: "https://nextpress-vert.vercel.app/",
+    githubUrl: "https://github.com/SalmanRamzan/NextPress",
+    overview: {
+      problem:
+        "Teams that want WordPress-style content management often have to choose between a familiar editing workflow and control over their own infrastructure. NextPress is being built as a single-site CMS that can run with the owner's Supabase project and Cloudflare R2 bucket.",
+      audience:
+        "Developers and site owners who want to manage structured content, users, and media in a modern self-hosted stack.",
+    },
+    tech: [
+      "Next.js App Router",
+      "JavaScript",
+      "Tailwind CSS v4",
+      "shadcn/ui",
+      "Zod",
+      "Zustand",
+      "Supabase",
+      "Cloudflare R2",
+      "Vercel",
+    ],
+    features: [
+      {
+        title: "Guided installation and admin",
+        description:
+          "A setup wizard, role-aware admin shell, user management, and settings establish the foundation for a single-site deployment.",
+      },
+      {
+        title: "Structured content",
+        description:
+          "Content types, custom fields, posts, pages, taxonomies, revision history, drafts, and publishing are implemented in the admin workflow.",
+      },
+      {
+        title: "Media library",
+        description:
+          "Server-managed uploads use Cloudflare R2, with media records and field integration in the content editor.",
+      },
+    ],
+    architecture: {
+      title: "One deployment, one site",
+      description:
+        "NextPress keeps Supabase access behind repositories, validates inputs with Zod, and combines server actions with database row-level security. The owner connects their own Supabase and R2 resources during setup. The block editor, public theme system, and release hardening are still on the roadmap.",
+      points: [
+        "Next.js App Router with JavaScript, shadcn/ui, and Tailwind CSS v4",
+        "Repository boundary for Supabase data access",
+        "Capability checks and row-level security for admin operations",
+        "Owner-supplied Supabase and Cloudflare R2 infrastructure",
+      ],
+    },
+    challenges: [
+      {
+        title: "Keeping permissions consistent",
+        description:
+          "Admin actions check capabilities while Supabase policies enforce access at the data layer.",
+      },
+      {
+        title: "Making content models flexible",
+        description:
+          "Custom content types and fields require validation, revision tracking, and predictable CRUD behavior without hand-editing schema for every site.",
+      },
+    ],
+    screenshots: [],
+  },
+  {
     slug: "nexoas",
     name: "Nexoas",
     tagline:
