@@ -113,6 +113,28 @@ export default async function ProjectDetailPage({ params }) {
 
       <ProjectGallery screenshots={project.screenshots} projectName={project.name} />
 
+      {project.storefronts && (
+        <section className="border-b border-border py-16 sm:py-20">
+          <PageContainer>
+            <SectionHeading eyebrow="Ecommerce Bundle" title="Explore all 12 storefronts" subtitle="Independent frontend demos with sample products and checkout flows." />
+            <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {project.storefronts.map((storefront) => (
+                <div key={storefront.slug} className="flex flex-col justify-between gap-6 rounded-xl border border-border bg-card p-6">
+                  <div>
+                    <p className="text-xs text-muted-foreground">Storefront concept</p>
+                    <h3 className="mt-2 text-lg font-semibold">{storefront.name}</h3>
+                  </div>
+                  <div className="flex flex-wrap gap-4 text-sm">
+                    {storefront.liveUrl && <a href={storefront.liveUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-medium text-brand hover:underline">Live site <ExternalLink className="h-3.5 w-3.5" /></a>}
+                    <a href={storefront.githubUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-muted-foreground hover:text-foreground hover:underline">GitHub <GithubIcon className="h-3.5 w-3.5" /></a>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </PageContainer>
+        </section>
+      )}
+
       {project.caseStudy && (
         <section className="border-b border-border py-16 sm:py-20">
           <PageContainer>
