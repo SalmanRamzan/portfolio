@@ -123,6 +123,7 @@ export default async function ProjectDetailPage({ params }) {
                   <div>
                     <p className="text-xs text-muted-foreground">Storefront concept</p>
                     <h3 className="mt-2 text-lg font-semibold">{storefront.name}</h3>
+                    <Link href={`/projects/${storefront.projectSlug}`} className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-foreground hover:text-brand">Project details <ArrowRight className="h-3.5 w-3.5" /></Link>
                   </div>
                   <div className="flex flex-wrap gap-4 text-sm">
                     {storefront.liveUrl && <a href={storefront.liveUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-medium text-brand hover:underline">Live site <ExternalLink className="h-3.5 w-3.5" /></a>}

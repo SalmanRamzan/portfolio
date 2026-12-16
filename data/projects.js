@@ -1,5 +1,6 @@
 // Static project data. Components import from here — never hardcode content in JSX.
 // Each project is rendered by the single dynamic template at /projects/[slug].
+import { storefronts, storefrontProjects } from "./storefronts";
 
 export const projects = [
   {
@@ -216,21 +217,14 @@ export const projects = [
       { title: "One foundation, twelve identities", description: "Each niche gets tailored copy, categories, colors, and hero imagery without duplicating the underlying shopping logic." },
       { title: "Making demos honest", description: "Checkout, authentication, and policy pages explicitly describe their sample behavior so visitors do not mistake the prototypes for operating stores." },
     ],
-    screenshots: [],
-    storefronts: [
-      { name: "Fashion & apparel", slug: "fashion-apparel", liveUrl: "https://ecommerce-fashion-apparel.vercel.app/", githubUrl: "https://github.com/SalmanRamzan/ecommerce-fashion-apparel" },
-      { name: "Beauty & personal care", slug: "beauty-personal-care", liveUrl: "https://ecommerce-beauty-personal-care.vercel.app/", githubUrl: "https://github.com/SalmanRamzan/ecommerce-beauty-personal-care" },
-      { name: "Electronics", slug: "electronics", liveUrl: "https://ecommerce-electronics-rouge.vercel.app/", githubUrl: "https://github.com/SalmanRamzan/ecommerce-electronics" },
-      { name: "Home & furniture", slug: "home-furniture", liveUrl: "https://ecommerce-home-furniture.vercel.app/", githubUrl: "https://github.com/SalmanRamzan/ecommerce-home-furniture" },
-      { name: "Grocery & food", slug: "grocery-food", liveUrl: "https://ecommerce-grocery-food.vercel.app/", githubUrl: "https://github.com/SalmanRamzan/ecommerce-grocery-food" },
-      { name: "Health & wellness", slug: "health-wellness", liveUrl: "https://ecommerce-health-wellness-salman-ramzans-projects.vercel.app/", githubUrl: "https://github.com/SalmanRamzan/ecommerce-health-wellness" },
-      { name: "Pet products", slug: "pet-products", liveUrl: "https://ecommerce-pet-products-salman-ramzans-projects.vercel.app/", githubUrl: "https://github.com/SalmanRamzan/ecommerce-pet-products" },
-      { name: "Sports & outdoors", slug: "sports-outdoor", liveUrl: "https://ecommerce-sports-outdoor-salman-ramzans-projects.vercel.app/", githubUrl: "https://github.com/SalmanRamzan/ecommerce-sports-outdoor" },
-      { name: "Automotive parts", slug: "automotive-parts", liveUrl: "https://ecommerce-automotive-parts-salman-ramzans-projects.vercel.app/", githubUrl: "https://github.com/SalmanRamzan/ecommerce-automotive-parts" },
-      { name: "Jewelry & accessories", slug: "jewelry-accessories", liveUrl: "https://ecommerce-jewelry-accessories-salman-ramzans-projects.vercel.app/", githubUrl: "https://github.com/SalmanRamzan/ecommerce-jewelry-accessories" },
-      { name: "Baby & kids", slug: "baby-kids", liveUrl: "https://ecommerce-baby-kids-salman-ramzans-projects.vercel.app/", githubUrl: "https://github.com/SalmanRamzan/ecommerce-baby-kids" },
-      { name: "Digital products", slug: "digital-products", liveUrl: "https://ecommerce-digital-products-salman-ramzans-projects.vercel.app/", githubUrl: "https://github.com/SalmanRamzan/ecommerce-digital-products" },
-    ],
+    screenshots: [{ src: "/project-shots/storefronts/fashion-apparel.webp", title: "Morrow storefront", description: "One of the twelve live storefront concepts in the bundle." }],
+    storefronts: storefronts.map((storefront) => ({
+      name: storefront.niche,
+      slug: storefront.slug,
+      projectSlug: `ecommerce-${storefront.slug}`,
+      liveUrl: storefront.liveUrl,
+      githubUrl: storefront.githubUrl,
+    })),
   },
   {
     slug: "nextpress",
@@ -932,6 +926,7 @@ export const projects = [
       { src: "/project-shots/one-uix/home.png", title: "One UIX landing page", description: "The component library's current public home screen." },
     ],
   },
+  ...storefrontProjects,
 ];
 
 export function getProject(slug) {

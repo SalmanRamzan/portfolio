@@ -18,7 +18,8 @@ export const metadata = {
 
 export default function HomePage() {
   const featuredProjects = projects.filter((project) => project.featured).sort((a, b) => Number(b.slug === "nexoas") - Number(a.slug === "nexoas"));
-  const moreProjects = projects.filter((project) => !project.featured && !project.archive);
+  const moreProjects = projects.filter((project) => !project.featured && !project.archive && !project.collection);
+  const storefrontProjects = projects.filter((project) => project.collection === "ecommerce");
   const archiveProjects = projects.filter((project) => project.archive);
 
   return (
@@ -49,6 +50,18 @@ export default function HomePage() {
                 <span className="text-sm text-muted-foreground">{moreProjects.length} more projects</span>
               </div>
               <ProjectGrid projects={moreProjects} />
+            </div>
+            <div className="flex flex-col gap-5 pt-8 sm:pt-12">
+              <div className="flex flex-wrap items-end justify-between gap-4">
+                <div>
+                  <h3 className="text-2xl font-semibold tracking-tight sm:text-3xl">Storefront concepts</h3>
+                  <p className="mt-2 max-w-2xl text-sm text-muted-foreground">Twelve independent, frontend-only shops. Each has its own brand, live demo, code, and project page.</p>
+                </div>
+                <Button asChild variant="ghost" className="shrink-0">
+                  <Link href="/projects/ecommerce-bundle">Explore all 12 <ArrowRight className="h-4 w-4" /></Link>
+                </Button>
+              </div>
+              <ProjectGrid projects={storefrontProjects.slice(0, 3)} />
             </div>
             <div className="flex flex-col gap-5 pt-8 sm:pt-12">
               <h3 className="text-2xl font-semibold tracking-tight sm:text-3xl">Earlier experiments</h3>
