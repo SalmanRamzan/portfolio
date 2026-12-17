@@ -10,6 +10,7 @@ import StatusBadge from "../../../../components/projects/StatusBadge";
 import TechBadge from "../../../../components/projects/TechBadge";
 import FeatureGrid from "../../../../components/projects/FeatureGrid";
 import ProjectGallery from "../../../../components/projects/ProjectGallery";
+import StorefrontProjectDetail from "../../../../components/projects/StorefrontProjectDetail";
 import { Button } from "../../../../components/ui/button";
 
 export function generateStaticParams() {
@@ -45,6 +46,10 @@ export default async function ProjectDetailPage({ params }) {
   if (!project) notFound();
 
   const { prev, next } = getProjectNeighbors(slug);
+
+  if (project.collection === "ecommerce") {
+    return <StorefrontProjectDetail project={project} nextProject={next?.collection === "ecommerce" ? next : null} />;
+  }
 
   return (
     <article>
