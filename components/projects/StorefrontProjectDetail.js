@@ -7,7 +7,7 @@ import PageContainer from "../layout/PageContainer";
 import TechBadge from "./TechBadge";
 
 export default function StorefrontProjectDetail({ project, nextProject }) {
-  const [homeShot, shopShot, productShot] = project.screenshots;
+  const [homeShot, shopShot, productShot, adminShot] = project.screenshots;
   const shopUrl = new URL("shop", project.liveUrl).toString();
 
   return (
@@ -36,6 +36,9 @@ export default function StorefrontProjectDetail({ project, nextProject }) {
                 <Button asChild variant="outline" size="lg">
                   <a href={project.githubUrl} target="_blank" rel="noopener noreferrer"><GithubIcon className="h-4 w-4" /> View code</a>
                 </Button>
+                <Button asChild variant="outline" size="lg">
+                  <a href={project.adminUrl} target="_blank" rel="noopener noreferrer">Explore admin <ExternalLink className="h-4 w-4" /></a>
+                </Button>
               </div>
             </div>
 
@@ -49,6 +52,20 @@ export default function StorefrontProjectDetail({ project, nextProject }) {
               </div>
             </a>
           </div>
+        </PageContainer>
+      </section>
+
+      <section className="border-b border-border py-16 sm:py-20">
+        <PageContainer className="grid items-center gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-14">
+          <div>
+            <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">A studio behind the shop</h2>
+            <p className="mt-5 max-w-prose leading-relaxed text-muted-foreground">Explore a responsive admin demo for the {project.brand} catalog. Edit sample products, review the order queue, inspect inventory and analytics, and export the local snapshot.</p>
+            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">Changes stay in your browser. The admin does not change the published storefront or process real transactions.</p>
+            <a href={project.adminUrl} target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-brand hover:underline">Open admin demo <ExternalLink className="h-4 w-4" /></a>
+          </div>
+          <a href={project.adminUrl} target="_blank" rel="noopener noreferrer" className="group block overflow-hidden rounded-2xl border border-border bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+            <div className="relative aspect-[16/10] overflow-hidden"><Image src={adminShot.src} alt={adminShot.title} fill sizes="(max-width: 1024px) 100vw, 55vw" className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.015] motion-reduce:transition-none" /></div>
+          </a>
         </PageContainer>
       </section>
 

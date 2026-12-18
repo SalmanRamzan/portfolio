@@ -15,6 +15,7 @@ export const storefronts = [
 ].map((storefront) => ({
   ...storefront,
   githubUrl: `https://github.com/SalmanRamzan/ecommerce-${storefront.slug}`,
+  adminUrl: `${storefront.liveUrl}admin`,
 }));
 
 export const storefrontProjects = storefronts.map((storefront) => ({
@@ -33,6 +34,7 @@ export const storefrontProjects = storefronts.map((storefront) => ({
   accent: storefront.accent,
   featured: false,
   liveUrl: storefront.liveUrl,
+  adminUrl: storefront.adminUrl,
   githubUrl: storefront.githubUrl,
   overview: {
     problem: `A ${storefront.niche.toLowerCase()} storefront needs a visual identity and browsing flow that fit its products. ${storefront.brand} is a frontend concept that explores that experience with sample content and a responsive layout.`,
@@ -43,6 +45,7 @@ export const storefrontProjects = storefronts.map((storefront) => ({
     { title: "Niche-specific storefront", description: `${storefront.brand} has its own branding, product imagery, sample catalog, and category structure.` },
     { title: "Product discovery", description: "A shop with search, sorting, and filters leads into category and product detail pages." },
     { title: "Shopping prototype", description: "A browser-local cart and wishlist demonstrate the shopping flow without processing orders or payments." },
+    { title: "Commerce studio demo", description: "A responsive admin workspace explores catalog editing, inventory, sample orders, customer profiles, analytics, and JSON export with browser-local data." },
     { title: "Supporting pages", description: "About, contact, account preview, and legal pages complete the customer-facing prototype." },
   ],
   architecture: {
@@ -58,5 +61,6 @@ export const storefrontProjects = storefronts.map((storefront) => ({
     { src: `/project-shots/storefronts/${storefront.slug}.webp`, title: `${storefront.brand} landing page`, description: `The live ${storefront.niche.toLowerCase()} storefront concept.` },
     { src: `/project-shots/storefronts/${storefront.slug}-shop.webp`, title: `${storefront.brand} shop`, description: "Search, sorting, filters, and the sample catalog." },
     { src: `/project-shots/storefronts/${storefront.slug}-product.webp`, title: `${storefront.brand} product page`, description: "A sample product detail with a browser-local add-to-bag flow." },
+    { src: `/project-shots/storefronts/${storefront.slug}-admin.webp`, title: `${storefront.brand} admin studio`, description: "A browser-local workspace for sample commerce operations." },
   ],
 }));
