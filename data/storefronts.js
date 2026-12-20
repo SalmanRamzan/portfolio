@@ -43,10 +43,10 @@ export const storefrontProjects = storefronts.map((storefront) => ({
   tech: ["Next.js App Router", "TypeScript", "Tailwind CSS v4", "shadcn/ui", "Lucide", "Local mock data"],
   features: [
     { title: "Niche-specific storefront", description: `${storefront.brand} has its own branding, product imagery, sample catalog, and category structure.` },
-    { title: "Product discovery", description: "Collections, new arrivals, sale, featured picks, gifts, and search connect to category and product pages with sorting, filters, and quick view." },
+    { title: "Product discovery", description: "Collections, new arrivals, sale, featured picks, gifts, search, and a guided product finder connect to category and product pages with sorting, filters, and quick view." },
     { title: "Shopping prototype", description: "A browser-local cart, wishlist, product comparison, and recently viewed list demonstrate the shopping flow without processing orders or payments." },
     { title: "Commerce studio demo", description: "A responsive admin workspace explores catalog editing, inventory, sample orders, customer profiles, analytics, and JSON export with browser-local data." },
-    { title: "Supporting pages", description: "Journal, FAQs, about, contact, account preview, and legal pages complete the customer-facing prototype." },
+    { title: "Supporting pages", description: "A help center, journal, FAQs, about, contact, account preview, and legal pages complete the customer-facing prototype." },
   ],
   architecture: {
     title: "Frontend commerce prototype",

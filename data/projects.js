@@ -207,7 +207,7 @@ export const projects = [
     tech: ["Next.js App Router", "TypeScript", "Tailwind CSS v4", "shadcn/ui", "Lucide", "Local mock data"],
     features: [
       { title: "Twelve distinct catalogs", description: "Each store has six categories, twelve sample products, custom branding, imagery, and color tokens." },
-      { title: "Complete browsing flow", description: "Landing pages, searchable shops, filters, sorting, category pages, and detailed product pages." },
+      { title: "Complete browsing flow", description: "Landing pages, searchable shops, filters, sorting, a guided product finder, category pages, and detailed product pages." },
       { title: "Interactive prototype", description: "A browser-local cart and wishlist, checkout preview, account screens, contact form, and newsletter layout." },
       { title: "Clear demo boundaries", description: "Forms and checkout are frontend previews; they do not send messages, create accounts, or collect payments." },
     ],
