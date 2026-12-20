@@ -43,15 +43,15 @@ export const storefrontProjects = storefronts.map((storefront) => ({
   tech: ["Next.js App Router", "TypeScript", "Tailwind CSS v4", "shadcn/ui", "Lucide", "Local mock data"],
   features: [
     { title: "Niche-specific storefront", description: `${storefront.brand} has its own branding, product imagery, sample catalog, and category structure.` },
-    { title: "Product discovery", description: "A shop with search, sorting, and filters leads into category and product detail pages." },
-    { title: "Shopping prototype", description: "A browser-local cart and wishlist demonstrate the shopping flow without processing orders or payments." },
+    { title: "Product discovery", description: "Collections, new arrivals, sale, featured picks, gifts, and search connect to category and product pages with sorting, filters, and quick view." },
+    { title: "Shopping prototype", description: "A browser-local cart, wishlist, product comparison, and recently viewed list demonstrate the shopping flow without processing orders or payments." },
     { title: "Commerce studio demo", description: "A responsive admin workspace explores catalog editing, inventory, sample orders, customer profiles, analytics, and JSON export with browser-local data." },
-    { title: "Supporting pages", description: "About, contact, account preview, and legal pages complete the customer-facing prototype." },
+    { title: "Supporting pages", description: "Journal, FAQs, about, contact, account preview, and legal pages complete the customer-facing prototype." },
   ],
   architecture: {
     title: "Frontend commerce prototype",
     description: "A standalone Next.js app uses local product data and reusable UI components to connect the landing page, catalog, product details, and checkout preview.",
-    points: ["App Router pages for the customer journey", "Static catalog and sample media", "Responsive components built with Tailwind CSS v4 and shadcn/ui", "Browser-local cart and wishlist state"],
+    points: ["App Router pages for discovery and the customer journey", "Static catalog and sample media", "Responsive components built with Tailwind CSS v4 and shadcn/ui", "Browser-local cart, wishlist, comparison, and browsing history"],
   },
   challenges: [
     { title: "A clear identity for the niche", description: `The layout, palette, and content are tailored to ${storefront.niche.toLowerCase()} while keeping the shopping flow familiar.` },
