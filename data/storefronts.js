@@ -62,5 +62,6 @@ export const storefrontProjects = storefronts.map((storefront) => ({
     { src: `/project-shots/storefronts/${storefront.slug}-shop.webp`, title: `${storefront.brand} shop`, description: "Search, sorting, filters, and the sample catalog." },
     { src: `/project-shots/storefronts/${storefront.slug}-product.webp`, title: `${storefront.brand} product page`, description: "A sample product detail with a browser-local add-to-bag flow." },
     { src: `/project-shots/storefronts/${storefront.slug}-admin.webp`, title: `${storefront.brand} admin studio`, description: "A browser-local workspace for sample commerce operations." },
+    { src: `/project-shots/storefronts/${storefront.slug}-category.webp`, title: `${storefront.brand} category view`, description: "A focused category page with product discovery controls." },
   ],
 }));

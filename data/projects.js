@@ -91,6 +91,8 @@ export const projects = [
     screenshots: [
       { src: "/project-shots/koder/home.png", title: "Koder landing page", description: "A prompt-to-project builder with a preview of generated UI." },
       { src: "/project-shots/koder/blocks.png", title: "UI block library", description: "A public gallery for exploring and configuring reusable sections." },
+      { src: "/project-shots/koder/workflow.webp", title: "Build options", description: "The public site explains its mock-data and full-stack build paths." },
+      { src: "/project-shots/koder/publishing.webp", title: "Publishing workflow", description: "The public site describes GitHub, Vercel, and source export options." },
     ],
   },
   {
@@ -183,6 +185,7 @@ export const projects = [
     screenshots: [
       { src: "/project-shots/nexis/home.png", title: "Nexis public landing page", description: "The current public site, branded OwnCMS, showing its content-type builder." },
       { src: "/project-shots/nexis/features.png", title: "CMS features", description: "Content modeling, editorial workflow, and delivery features on the live site." },
+      { src: "/project-shots/nexis/login.webp", title: "Nexis sign-in", description: "The public sign-in screen for the CMS workspace." },
     ],
   },
   {
@@ -217,7 +220,11 @@ export const projects = [
       { title: "One foundation, twelve identities", description: "Each niche gets tailored copy, categories, colors, and hero imagery without duplicating the underlying shopping logic." },
       { title: "Making demos honest", description: "Checkout, authentication, and policy pages explicitly describe their sample behavior so visitors do not mistake the prototypes for operating stores." },
     ],
-    screenshots: [{ src: "/project-shots/storefronts/fashion-apparel.webp", title: "Morrow storefront", description: "One of the twelve live storefront concepts in the bundle." }],
+    screenshots: [
+      { src: "/project-shots/storefronts/fashion-apparel.webp", title: "Morrow storefront", description: "Fashion and apparel storefront concept." },
+      { src: "/project-shots/storefronts/electronics.webp", title: "Circuit storefront", description: "Electronics storefront concept." },
+      { src: "/project-shots/storefronts/grocery-food.webp", title: "Goodday storefront", description: "Grocery and food storefront concept." },
+    ],
     storefronts: storefronts.map((storefront) => ({
       name: storefront.niche,
       slug: storefront.slug,
@@ -296,7 +303,10 @@ export const projects = [
           "Custom content types and fields require validation, revision tracking, and predictable CRUD behavior without hand-editing schema for every site.",
       },
     ],
-    screenshots: [],
+    screenshots: [
+      { src: "/project-shots/nextpress/home.webp", title: "NextPress public site", description: "The live introduction to the CMS and its admin interface." },
+      { src: "/project-shots/nextpress/features.webp", title: "NextPress capabilities", description: "The public feature and roadmap overview." },
+    ],
   },
   {
     slug: "nexoas",
@@ -397,6 +407,8 @@ export const projects = [
     screenshots: [
       { src: "/project-shots/nexoas/home.png", title: "Nexoas storefront platform", description: "The current public landing page for merchants." },
       { src: "/project-shots/nexoas/login.png", title: "Merchant sign-in", description: "The store dashboard sign-in experience." },
+      { src: "/project-shots/nexoas/about.webp", title: "Nexoas story", description: "The live About page for merchants." },
+      { src: "/project-shots/nexoas/pricing.webp", title: "Nexoas pricing", description: "The public plan comparison and launch offer." },
     ],
   },
   {
@@ -485,6 +497,7 @@ export const projects = [
     ],
     screenshots: [
       { src: "/project-shots/cv-craft/home.png", title: "CV Craft landing page", description: "The resume builder's live preview and entry point." },
+      { src: "/project-shots/cv-craft/templates.webp", title: "Resume templates", description: "The live template gallery with search and category filters." },
     ],
   },
   {
@@ -573,6 +586,7 @@ export const projects = [
     ],
     screenshots: [
       { src: "/project-shots/ticket-karu/home.png", title: "Ticket Karu landing page", description: "The booking platform's current public home screen." },
+      { src: "/project-shots/ticket-karu/login.webp", title: "Booking account sign-in", description: "The public account screen for managing bookings and tickets." },
     ],
   },
   {
@@ -661,6 +675,7 @@ export const projects = [
     ],
     screenshots: [
       { src: "/project-shots/gree-souq/home.png", title: "Gree Souq storefront", description: "The plant store's current public landing page." },
+      { src: "/project-shots/gree-souq/catalog-section.webp", title: "Featured plants", description: "The live home page's featured plant collection." },
     ],
   },
   {
@@ -749,6 +764,7 @@ export const projects = [
     ],
     screenshots: [
       { src: "/project-shots/glowing-cosmetics/home.png", title: "Glowing storefront", description: "The fashion store's current public landing page." },
+      { src: "/project-shots/glowing-cosmetics/product.webp", title: "Product details", description: "A live product page in the Glowing storefront." },
     ],
   },
   {
@@ -837,6 +853,8 @@ export const projects = [
     ],
     screenshots: [
       { src: "/project-shots/flixnet/home.png", title: "Flixnet browsing screen", description: "A featured title in the current streaming catalog UI." },
+      { src: "/project-shots/flixnet/movie.webp", title: "Film details", description: "A public movie detail page in the streaming catalog." },
+      { src: "/project-shots/flixnet/movie-two.webp", title: "Another film detail", description: "A second title showing the film information layout." },
     ],
   },
   {
@@ -924,6 +942,8 @@ export const projects = [
     ],
     screenshots: [
       { src: "/project-shots/one-uix/home.png", title: "One UIX landing page", description: "The component library's current public home screen." },
+      { src: "/project-shots/one-uix/components.webp", title: "Component library", description: "The public index of UI primitives." },
+      { src: "/project-shots/one-uix/blocks.webp", title: "Reusable blocks", description: "The public library of ready-made interface sections." },
     ],
   },
   ...storefrontProjects,

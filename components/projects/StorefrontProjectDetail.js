@@ -7,8 +7,9 @@ import PageContainer from "../layout/PageContainer";
 import TechBadge from "./TechBadge";
 
 export default function StorefrontProjectDetail({ project, nextProject }) {
-  const [homeShot, shopShot, productShot, adminShot] = project.screenshots;
+  const [homeShot, shopShot, productShot, adminShot, categoryShot] = project.screenshots;
   const shopUrl = new URL("shop", project.liveUrl).toString();
+  const categoryUrl = new URL(`category/${project.categories[0].toLowerCase().replace(/[^a-z0-9]+/g, "-")}`, project.liveUrl).toString();
 
   return (
     <article>
@@ -94,9 +95,10 @@ export default function StorefrontProjectDetail({ project, nextProject }) {
             <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">Explore the shopping flow</h2>
             <p className="mt-3 text-muted-foreground">Browse the catalog, narrow the selection, and inspect a product before adding it to the demo bag.</p>
           </div>
-          <div className="grid gap-8 lg:grid-cols-2">
+          <div className="grid gap-8 lg:grid-cols-3">
             {[
               { shot: shopShot, href: shopUrl, title: "Browse the catalog", action: "Open shop" },
+              { shot: categoryShot, href: categoryUrl, title: "Explore a category", action: "Open category" },
               { shot: productShot, href: project.productUrl, title: "Inspect a product", action: "Open product" },
             ].map((step) => (
               <div key={step.shot.src}>
