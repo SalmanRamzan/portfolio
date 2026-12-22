@@ -7,7 +7,7 @@ export const projects = [
     slug: "koder",
     name: "Koder",
     tagline:
-      "A web-based agentic app builder that turns a prompt into a plan, generated Next.js source, and a project workspace.",
+      "An AI app builder that selects UI pages, blocks, and components for your prompt, then builds a frontend prototype or full-stack Next.js app.",
     category: "AI Tool",
     status: "In Development",
     year: "2026",
@@ -18,9 +18,9 @@ export const projects = [
     githubUrl: "https://github.com/SalmanRamzan/koder",
     overview: {
       problem:
-        "Getting from an app idea to a working codebase usually means repeating planning, scaffolding, and validation by hand. Koder puts those steps into a guided build workflow while keeping the generated source available to inspect and download.",
+        "Getting from an app idea to a working codebase means planning the experience, choosing suitable UI pieces, connecting data, and checking the result. Koder combines those steps in a guided build workflow while keeping generated source available to inspect and download.",
       audience:
-        "Founders and developers who want a head start on a modern web app and the ability to take the generated code forward themselves.",
+        "Founders and developers who want a frontend concept with mock data or a full-stack web app built around their own connected services.",
     },
     tech: [
       "Next.js App Router",
@@ -37,17 +37,17 @@ export const projects = [
       {
         title: "Prompt-to-plan workflow",
         description:
-          "Validates an app request, produces a structured plan, and runs dependency-ordered tasks to generate project files.",
+          "Interprets an app request, produces a structured plan, selects relevant UI pages, blocks, and components, then runs dependency-ordered build tasks.",
       },
       {
-        title: "Offline starter mode",
+        title: "Frontend or full-stack builds",
         description:
-          "Builds a deterministic Next.js starter without an LLM key; a configured model can later handle planning and code generation.",
+          "Supports a frontend prototype with mock data or a full-stack Next.js app using connected Supabase and Cloudflare R2 services.",
       },
       {
-        title: "Editable UI blocks",
+        title: "Reusable UI design system",
         description:
-          "A gallery of reusable sections lets users preview and configure content and appearance before including blocks in a plan.",
+          "A public library of complete pages, reusable blocks, and components supports preview and configuration; the existing UI design workflow remains part of project generation.",
       },
       {
         title: "Source workspace and export",
@@ -59,14 +59,20 @@ export const projects = [
         description:
           "When E2B is configured, an isolated sandbox installs and compiles generated projects for temporary previews.",
       },
+      {
+        title: "Publishing paths",
+        description:
+          "Connected GitHub and Vercel accounts can publish generated source and deploy a preview after a successful build.",
+      },
     ],
     architecture: {
       title: "From prompt to source",
       description:
-        "Koder validates a prompt against a strict plan schema, builds a task graph, and writes Next.js source from registered blocks and generators. Project progress is persisted and streamed to the workspace; optional model and sandbox services extend the workflow.",
+        "Koder validates a prompt against a plan schema, selects suitable UI pieces from its page and block catalog, builds a task graph, and writes Next.js source. Project progress is persisted and streamed to the workspace; configured model and sandbox services extend the workflow.",
       points: [
         "Validated plans and a dependency-ordered task graph",
-        "Deterministic starter generation with an optional model path",
+        "Prompt-guided selection of pages, blocks, and components",
+        "Mock-data frontend or connected full-stack generation",
         "Static plan preview, with isolated E2B previews when configured",
         "Downloadable source and reviewed provider integrations",
       ],
@@ -90,7 +96,7 @@ export const projects = [
     ],
     screenshots: [
       { src: "/project-shots/koder/home.png", title: "Koder landing page", description: "A prompt-to-project builder with a preview of generated UI." },
-      { src: "/project-shots/koder/blocks.png", title: "UI block library", description: "A public gallery for exploring and configuring reusable sections." },
+      { src: "/project-shots/koder/blocks.png", title: "UI block library", description: "A public gallery for exploring and configuring reusable UI pieces." },
       { src: "/project-shots/koder/workflow.webp", title: "Build options", description: "The public site explains its mock-data and full-stack build paths." },
       { src: "/project-shots/koder/publishing.webp", title: "Publishing workflow", description: "The public site describes GitHub, Vercel, and source export options." },
     ],
