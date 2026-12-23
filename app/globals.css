@@ -2,6 +2,12 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
+@plugin "daisyui" {
+  themes: false;
+  include: status;
+  logs: false;
+}
+
 @custom-variant dark (&:is(.dark *));
 
 /* ─── Design tokens ─────────────────────────────────────────────
@@ -10,11 +16,10 @@
    Spacing rhythm: 4/8px. Radius: 0.625rem base.
 ──────────────────────────────────────────────────────────────── */
 :root {
-  /* Neutral scale — slate. Background = slate-50 (primary, ~60%). */
-  --background: oklch(0.984 0.003 247);
-  --foreground: oklch(0.208 0.018 247);
+  --background: #fafafc;
+  --foreground: #171823;
 
-  --card: oklch(1 0 0);
+  --card: #ffffff;
   --card-foreground: oklch(0.208 0.018 247);
 
   --primary: oklch(0.208 0.018 247);
@@ -25,22 +30,21 @@
   --secondary-foreground: oklch(0.208 0.018 247);
 
   --muted: oklch(0.968 0.007 247);
-  --muted-foreground: oklch(0.554 0.046 247);
+  --muted-foreground: #55596c;
 
   --accent: oklch(0.95 0.03 255);
   --accent-foreground: oklch(0.208 0.018 247);
 
   --destructive: oklch(0.577 0.245 27.325);
 
-  --border: oklch(0.929 0.013 247);
+  --border: #dedee8;
   --input: oklch(0.929 0.013 247);
-  --ring: oklch(0.546 0.215 263);
+  --ring: #5749cd;
 
-  /* Brand accent — blue-600 (light) */
-  --brand: oklch(0.546 0.215 263);
-  --brand-foreground: oklch(0.984 0.003 247);
-  --brand-soft: oklch(0.95 0.04 255);
-  --brand-soft-foreground: oklch(0.45 0.18 255);
+  --brand: #5143c8;
+  --brand-foreground: #fff;
+  --brand-soft: #ebe9ff;
+  --brand-soft-foreground: #4539ab;
 
   --radius: 0.625rem;
 
@@ -61,11 +65,10 @@
 }
 
 .dark {
-  /* Neutral scale — slate. Background = slate-950. */
-  --background: oklch(0.129 0.012 247);
-  --foreground: oklch(0.984 0.003 247);
+  --background: #0e0f14;
+  --foreground: #f5f5fa;
 
-  --card: oklch(0.168 0.015 247);
+  --card: #17181f;
   --card-foreground: oklch(0.984 0.003 247);
 
   --popover: oklch(0.168 0.015 247);
@@ -79,22 +82,21 @@
   --secondary-foreground: oklch(0.984 0.003 247);
 
   --muted: oklch(0.279 0.025 247);
-  --muted-foreground: oklch(0.704 0.04 247);
+  --muted-foreground: #b0b2c2;
 
   --accent: oklch(0.25 0.05 255);
   --accent-foreground: oklch(0.984 0.003 247);
 
   --destructive: oklch(0.704 0.191 22.216);
 
-  --border: oklch(1 0 0 / 9%);
+  --border: #2c2e38;
   --input: oklch(1 0 0 / 13%);
-  --ring: oklch(0.707 0.165 254);
+  --ring: #ada5ff;
 
-  /* Brand accent — blue-400 (dark) */
-  --brand: oklch(0.707 0.165 254);
-  --brand-foreground: oklch(0.129 0.012 247);
-  --brand-soft: oklch(0.26 0.06 255);
-  --brand-soft-foreground: oklch(0.82 0.12 254);
+  --brand: #ada5ff;
+  --brand-foreground: #131122;
+  --brand-soft: #292641;
+  --brand-soft-foreground: #ccc6ff;
 
   --chart-1: oklch(0.707 0.165 254);
   --chart-2: oklch(0.7 0.1 250);
@@ -355,4 +357,19 @@ body {
 }
 @utility animate-marquee {
   animation: marquee 28s linear infinite;
+}
+
+.portrait {
+  position: relative;
+  width: min(100%, 27rem);
+  aspect-ratio: 1;
+  justify-self: end;
+  background: radial-gradient(circle, color-mix(in srgb, var(--brand) 18%, transparent), transparent 70%);
+}
+@media (max-width: 767px) {
+  .portrait {
+    grid-row: 1;
+    justify-self: center;
+    width: clamp(9rem, 43vw, 13rem);
+  }
 }

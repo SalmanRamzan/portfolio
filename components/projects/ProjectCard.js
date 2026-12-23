@@ -21,20 +21,19 @@ export default function ProjectCard({ project }) {
         <div
           className="relative aspect-[16/10] w-full overflow-hidden border-b border-border"
           style={{
-            background: `linear-gradient(135deg, ${project.accent}33, ${project.accent}11)`,
+            background: `linear-gradient(135deg, ${project.accent}55, ${project.accent}22)`,
           }}
         >
-          <div className="absolute left-4 top-4 z-10">
-            <StatusBadge status={project.status} />
-          </div>
           {coverShot ? (
-            <Image
-              src={coverShot.src}
-              alt={coverShot.title || `${project.name} screenshot`}
-              fill
-              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-              className="object-cover object-top transition-transform duration-300 ease-smooth group-hover:scale-[1.03]"
-            />
+            <div className="absolute inset-x-[6%] top-[10%] bottom-0 overflow-hidden rounded-t-lg shadow-xl ring-1 ring-black/10">
+              <Image
+                src={coverShot.src}
+                alt={coverShot.title || `${project.name} screenshot`}
+                fill
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                className="object-cover object-top transition-transform duration-300 ease-smooth group-hover:scale-[1.03]"
+              />
+            </div>
           ) : project.logo ? (
             <div className="absolute inset-0 flex items-center justify-center">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -53,10 +52,13 @@ export default function ProjectCard({ project }) {
           )}
         </div>
 
-        <div className="flex flex-1 flex-col gap-3 p-6">
-          <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-            {project.category} · {project.year}
-          </p>
+        <div className="flex flex-1 flex-col gap-3 p-5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="text-xs font-medium tracking-wide text-muted-foreground">
+              {project.category} · {project.year}
+            </p>
+            <StatusBadge status={project.status} />
+          </div>
           <div className="flex items-center justify-between gap-2">
             <h3 className="text-h3">
               {project.name}

@@ -27,14 +27,13 @@ export default function HomePage() {
       <Hero />
 
       {/* All projects, with the current products leading the page */}
-      <section className="py-16 sm:py-20">
+      <section id="work" className="scroll-mt-16 py-12 sm:py-16">
         <PageContainer>
           <div className="flex flex-col gap-10">
             <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
               <SectionHeading
-                eyebrow="Selected work"
-                title="Current products"
-                subtitle="The developer tools and platforms I'm building now."
+                eyebrow="Featured projects"
+                title="Selected work"
               />
               <Button asChild variant="ghost" className="shrink-0">
                 <Link href="/projects">
@@ -44,13 +43,6 @@ export default function HomePage() {
               </Button>
             </div>
             <ProjectGrid projects={featuredProjects} />
-            <div className="flex flex-col gap-5 pt-8 sm:pt-12">
-              <div className="flex items-baseline justify-between gap-4">
-                <h3 className="text-2xl font-semibold tracking-tight sm:text-3xl">More work</h3>
-                <span className="text-sm text-muted-foreground">{moreProjects.length} more projects</span>
-              </div>
-              <ProjectGrid projects={moreProjects} />
-            </div>
             <div className="flex flex-col gap-5 pt-8 sm:pt-12">
               <div className="flex flex-wrap items-end justify-between gap-4">
                 <div>
@@ -63,10 +55,13 @@ export default function HomePage() {
               </div>
               <ProjectGrid projects={storefrontProjects.slice(0, 3)} />
             </div>
-            <div className="flex flex-col gap-5 pt-8 sm:pt-12">
-              <h3 className="text-2xl font-semibold tracking-tight sm:text-3xl">Earlier experiments</h3>
-              <ProjectGrid projects={archiveProjects} />
-            </div>
+            <details className="group border-y border-border py-5">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-xl font-semibold">
+                More projects and earlier work
+                <span className="text-2xl text-brand group-open:rotate-45" aria-hidden="true">+</span>
+              </summary>
+              <div className="mt-6"><ProjectGrid projects={[...moreProjects, ...archiveProjects]} /></div>
+            </details>
           </div>
         </PageContainer>
       </section>
@@ -108,7 +103,7 @@ export default function HomePage() {
                   key={item.title}
                   className="gradient-border rounded-2xl bg-card p-5"
                 >
-                  <div className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
+                  <div className="text-xs font-semibold uppercase tracking-[0.2em] text-brand">
                     {item.year}
                   </div>
                   <div className="mt-2 text-sm font-medium">{item.title}</div>

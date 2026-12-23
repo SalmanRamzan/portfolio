@@ -1,7 +1,7 @@
 import { cn } from "../../lib/utils";
 
 /**
- * Brand logo: blue rounded tile with "SR" monogram.
+ * Brand logo: rounded tile with "SR" monogram.
  * Used in the navbar and footer.
  */
 export default function Logo({ className }) {

@@ -1,125 +1,56 @@
-"use client";
-
-import Link from "next/link";
 import Image from "next/image";
-import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, Download } from "lucide-react";
+import Link from "next/link";
+import { ArrowDownRight, Download, MapPin } from "lucide-react";
 import { profile } from "../../data/profile";
+import { GithubIcon, LinkedinIcon } from "../ui/social-icons";
 import { Button } from "../ui/button";
+import PageContainer from "../layout/PageContainer";
 
-/**
- * Hero section. variant: "home" | "about" | "project"
- * Black-box: driven entirely by props + imported data, no internal coupling.
- */
-export default function Hero({
-  variant = "home",
-  name = profile.displayName,
-  tagline,
-  ctaPrimary = { label: "View projects", href: "/projects" },
-  ctaSecondary = { label: "Get in touch", href: "/contact" },
-  resumeUrl = profile.resumeUrl,
-  children,
-}) {
-  const reduce = useReducedMotion();
-
-  const container = {
-    hidden: {},
-    show: {
-      transition: { staggerChildren: 0.08, delayChildren: 0.05 },
-    },
-  };
-  const item = {
-    hidden: reduce ? { opacity: 0 } : { opacity: 0, y: 20 },
-    show: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] },
-    },
-  };
-
+function Portrait() {
   return (
-    <section className="relative overflow-hidden">
-      {/* Ambient aurora backdrop — no grid lines */}
-      <div className="bg-aurora pointer-events-none absolute inset-0 -z-10 opacity-80" />
-      <div className="pointer-events-none absolute -top-48 left-1/2 -z-10 h-[560px] w-[560px] -translate-x-1/2 rounded-full bg-brand/12 blur-[160px]" />
-      <div className="pointer-events-none absolute -bottom-56 -right-32 -z-10 h-[480px] w-[480px] rounded-full bg-accent/14 blur-[150px]" />
-
-      <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-10 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-[1.35fr_1fr] lg:px-10">
-        <motion.div
-          variants={container}
-          initial="hidden"
-          animate="show"
-          className="flex flex-col items-start gap-6"
-        >
-          <motion.h1
-            variants={item}
-            className="max-w-3xl text-display text-balance"
-          >
-            {variant === "home" ? (
-              <>
-                Hi, I&apos;m <span className="text-foreground">{name}</span>.
-                <span className="mt-3 block text-balance text-brand">
-                  {tagline ?? profile.heroTagline}
-                </span>
-              </>
-            ) : (
-              <span>{tagline ?? name}</span>
-            )}
-          </motion.h1>
-
-          {variant === "home" && (
-            <motion.p
-              variants={item}
-              className="max-w-xl text-body-lg leading-relaxed tracking-normal text-muted-foreground"
-            >
-              {profile.heroSummary}
-            </motion.p>
-          )}
-
-          <motion.div variants={item} className="flex flex-wrap gap-3">
-            <Button asChild variant="accent" size="lg">
-              <Link href={ctaPrimary.href}>
-                {ctaPrimary.label}
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-            </Button>
-            <Button asChild variant="outline" size="lg">
-              <Link href={ctaSecondary.href}>{ctaSecondary.label}</Link>
-            </Button>
-            {resumeUrl && (
-              <Button asChild variant="subtle" size="lg">
-                <a href={resumeUrl} download>
-                  <Download className="h-4 w-4" />
-                  Download CV
-                </a>
-              </Button>
-            )}
-          </motion.div>
-
-          {children && <motion.div variants={item}>{children}</motion.div>}
-        </motion.div>
-
-        <motion.div
-          variants={item}
-          initial="hidden"
-          animate="show"
-          className="relative mx-auto w-full max-w-[285px]"
-        >
-          {/* Soft glow halo behind the portrait */}
-          <div className="gradient-border relative aspect-[285/291] overflow-hidden rounded-2xl bg-card shadow-elevated">
-            <Image
-              src={profile.photo}
-              alt={name}
-              fill
-              priority
-              sizes="285px"
-              className="object-cover"
-            />
-            {/* Subtle inner vignette for depth */}
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/15 via-transparent to-transparent" />
-          </div>
-        </motion.div>
+    <div className="portrait">
+      <svg aria-hidden="true" viewBox="0 0 480 480" fill="none" className="absolute inset-0 size-full text-brand">
+        {Array.from({ length: 32 }, (_, i) => (
+          <ellipse key={i} cx="240" cy="240" rx="226" ry="161"
+            transform={`rotate(${i * 5.625} 240 240)`} stroke="currentColor" strokeWidth=".85" opacity=".48" />
+        ))}
+        <circle cx="240" cy="240" r="236" stroke="currentColor" strokeDasharray="1 7" />
+        <path fill="currentColor" d="M398 52 Q400 74 422 76 Q400 78 398 100 Q396 78 374 76 Q396 74 398 52Z" />
+      </svg>
+      <div className="absolute inset-[18%] overflow-hidden rounded-full border-[5px] border-background bg-muted">
+        <Image src={profile.photo} alt={profile.displayName} fill priority sizes="(max-width: 767px) 150px, 285px"
+          className="object-cover" />
       </div>
+    </div>
+  );
+}
+
+export default function Hero() {
+  return (
+    <section className="overflow-hidden border-b border-border">
+      <PageContainer className="grid items-center gap-5 py-9 md:grid-cols-[1.4fr_1fr] md:gap-4 md:py-16 lg:py-20">
+        <div className="flex flex-col items-center text-center md:items-start md:text-left">
+          {profile.available && <Link href="/contact" className="inline-flex items-center gap-2.5 text-sm font-medium text-muted-foreground hover:text-foreground">
+            <span aria-hidden="true" className="status size-2 bg-emerald-500 ring-4 ring-emerald-500/15" />
+            Available for freelance work
+          </Link>}
+          <h1 className="mt-5 text-[clamp(2.4rem,7vw,5.25rem)] font-bold leading-[1.04] tracking-[-.055em]">
+            {profile.displayName}<span className="text-brand">.</span>
+          </h1>
+          <p className="mt-3 text-balance text-[clamp(1.3rem,2.65vw,2.1rem)] font-semibold leading-tight tracking-tight text-brand">{profile.heroTagline}</p>
+          <p className="mt-5 max-w-[54ch] text-pretty text-base leading-[1.7] text-muted-foreground lg:text-lg">{profile.heroSummary}</p>
+          <div className="mt-7 flex flex-wrap justify-center gap-3">
+            <Button asChild variant="accent" className="px-5"><Link href="#work">View work <ArrowDownRight /></Link></Button>
+            <Button asChild variant="outline" className="px-5"><a href={profile.resumeUrl} download><Download /> Download CV</a></Button>
+          </div>
+          <div className="mt-5 flex items-center gap-1 text-muted-foreground md:-ml-2">
+            <a href={profile.github} aria-label="GitHub" className="grid size-10 place-items-center rounded-full hover:bg-muted hover:text-foreground"><GithubIcon className="size-5" /></a>
+            <a href={profile.linkedin} aria-label="LinkedIn" className="grid size-10 place-items-center rounded-full hover:bg-muted hover:text-foreground"><LinkedinIcon className="size-5" /></a>
+            <span className="ml-3 flex items-center gap-1.5 border-l border-border pl-4 text-sm"><MapPin size={15} />Based in {profile.location}</span>
+          </div>
+        </div>
+        <Portrait />
+      </PageContainer>
     </section>
   );
 }

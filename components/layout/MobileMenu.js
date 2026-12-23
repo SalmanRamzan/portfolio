@@ -26,7 +26,7 @@ export default function MobileMenu() {
             onClick={close}
           />
           <motion.nav
-            className="absolute right-0 top-0 flex h-full w-[80%] max-w-sm flex-col gap-1 border-l border-border bg-slate-100 p-6 shadow-elevated dark:bg-slate-900"
+            className="absolute right-0 top-0 flex h-full w-[80%] max-w-sm flex-col gap-1 border-l border-border overflow-y-auto bg-card p-6 shadow-elevated"
             initial={{ x: "100%" }}
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
