@@ -107,7 +107,7 @@ export default async function ProjectDetailPage({ params }) {
                 <Button asChild variant="outline" size="lg">
                   <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
                     <GithubIcon className="h-4 w-4" />
-                    Code
+                    {project.githubPrivate ? "GitHub (private)" : "Code"}
                   </a>
                 </Button>
               )}

@@ -4,6 +4,82 @@ import { storefronts, storefrontProjects } from "./storefronts";
 
 export const projects = [
   {
+    slug: "docmind",
+    name: "DocMind",
+    tagline:
+      "Ask questions across PDFs, Word documents, and text files. DocMind finds relevant passages and links each answer to the original text.",
+    category: "AI Tool",
+    status: "Live",
+    year: "2026",
+    role: "Creator & Full-Stack Engineer",
+    accent: "#7564e8",
+    featured: false,
+    liveUrl: "https://docmind-seven-kohl.vercel.app/",
+    githubUrl: "https://github.com/SalmanRamzan/DocMind",
+    githubPrivate: true,
+    overview: {
+      problem:
+        "Finding a figure in a stack of reports is harder when the question uses different words from the source. I built DocMind to search by meaning and show the surrounding passage so readers can check the answer themselves.",
+      audience:
+        "Students, researchers, and analysts reviewing reports, study notes, or field observations. The live demo includes sample notes and works without an account.",
+    },
+    tech: [
+      "Next.js App Router", "TypeScript", "Python", "FastAPI", "MiniLM",
+      "ONNX Runtime", "NumPy", "IndexedDB", "Tailwind CSS v4", "Zustand", "Vercel",
+    ],
+    features: [
+      {
+        title: "Document library",
+        description:
+          "Organize PDFs, DOCX files, and plain text into separate knowledge bases. Search the whole collection or select individual sources.",
+      },
+      {
+        title: "Semantic search",
+        description:
+          "MiniLM encodes questions and passages as vectors. DocMind combines similarity scores with keyword matches to rank the evidence.",
+      },
+      {
+        title: "Citations you can open",
+        description:
+          "Each numbered citation opens the passage behind an excerpt, with the file name and a page or passage reference.",
+      },
+      {
+        title: "Browser history",
+        description:
+          "Return to earlier questions and their citations in the same browser. Clearing site data removes the saved workspace.",
+      },
+    ],
+    architecture: {
+      title: "How a question becomes a cited answer",
+      description:
+        "FastAPI extracts text and computes embeddings on Vercel. The browser stores passages, vectors, and chats in IndexedDB. For each question, the browser shortlists passages and sends them to FastAPI for ranking and sentence extraction.",
+      points: [
+        "Overlapping chunks preserve context across passage boundaries.",
+        "A quantized MiniLM model produces 384-dimensional vectors on CPU.",
+        "The browser compares vectors locally and sends up to 80 candidates for ranking.",
+        "The demo quotes source sentences directly and uses no paid language model.",
+      ],
+    },
+    challenges: [
+      {
+        title: "Keeping answers easy to verify",
+        description:
+          "A relevant sentence can leave out an important qualification. Opening a citation reveals the surrounding text without leaving the conversation.",
+      },
+      {
+        title: "Working within serverless limits",
+        description:
+          "The demo caps uploads at 4 MB each and keeps the search index in the browser. Files and questions still travel to Vercel for processing, so the demo is intended for non-sensitive documents.",
+      },
+    ],
+    screenshots: [
+      { src: "/project-shots/docmind/workspace.png", title: "Ask DocMind", description: "A workspace with three sample documents and a question box above the sources." },
+      { src: "/project-shots/docmind/library.png", title: "Document library", description: "Browse the field notes, survey schedule, and habitat review by file name." },
+      { src: "/project-shots/docmind/answer.png", title: "Answer with citations", description: "A question about the survey returns the meadow count alongside numbered references." },
+      { src: "/project-shots/docmind/evidence.png", title: "Source passage", description: "Opening the first citation reveals the original field notes and survey context." },
+    ],
+  },
+  {
     slug: "koder",
     name: "Koder",
     tagline:
